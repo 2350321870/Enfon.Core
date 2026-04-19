@@ -1,0 +1,523 @@
+﻿@{
+    ViewData["Title"] = "物料维护管理";
+}
+
+<!--中间要内容栏-->
+<section id="page-content" style="margin-left:0px">
+    <div ng-controller="myCtrl_DataList" class="body-content animated fadeIn">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow no-overflow ">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h5>
+                                <i class="fa fa-list-alt"></i> 基础管理--<span>物料维护</span>
+                            </h5>
+                        </div>
+
+                        <div class="pull-right">
+                            <button class="Query btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="查询" ng-click="searchEvent()"><i class="fa fa-search fa-2x"></i></button>
+                            <button class="Add btn btn-sm" ng-click="NewMaterial()" data-container="body" data-toggle="tooltip" data-placement="top" data-title="物料新增"><i class="fa fa-plus-square fa-2x"></i></button>
+                            <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-up fa-2x"></i></button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div><!-- /.panel-heading -->
+                    <div class="panel-body bs-docs-example form-inline text-right">
+
+                        &nbsp;&nbsp;<span class="Search_Span">
+                                        <span id="basic-addon3">物料编码</span>
+                            <input id="Menu_Name" ng-model="SearchData.Material_Code" style="width:120px" type="text" class="form-control" placeholder="物料编码" />
+                        </span>
+                        &nbsp;&nbsp;<span class="Search_Span">
+                                        <span id="basic-addon3">物料名称</span>
+                            <input id="Link_Image" ng-model="SearchData.Material_Name" style="width:120px" type="text" class="form-control" placeholder="物料名称" />
+                        </span>
+
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon2">物料分类</span>
+                            <select id="sltIsVisible" ng-model="SearchData.Material_Type" class="form-control">
+                                <option value="">--请选择--</option>
+                                @foreach (var item in ViewBag.MaterialTypeData as IEnumerable<Enfon.EntityDataModel.EFWMS_MATERIALTYPE>)
+                                {
+                                    <option value="@item.TYPE_CODE">@item.TYPE_NAME</option>
+                                }
+                            </select>
+                        </span>
+                        @*&nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon2">物料类型</span>
+                            <select id="sltIsVisible" ng-model="SearchData.Material_ABCF" class="form-control">
+                                <option value="">--请选择--</option>
+                                <option value="A">A类</option>
+                                <option value="B">B类</option>
+                                <option value="C">C类</option>
+                                <option value="F">F类</option>
+                            </select>
+                        </span>*@
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon2">状态</span>
+                            <select id="sltIsVisible" ng-model="SearchData.Status" class="form-control">
+                                <option value="">--请选择--</option>
+                                <option value="Y">启用</option>
+                                <option value="N">禁用</option>
+                            </select>
+                        </span>
+                    </div>
+                    <div class="panel-body_back">
+                        <table class="table table-striped table-inverse border ">
+                            <thead>
+                                <tr>
+                                    <th>物料编码</th>
+                                    <th>物料名称</th>
+                                    <th>物料类型</th>
+                                    @*<th>物料类别</th>*@
+                                    @*<th>规格型号</th>*@
+                                    <th>型号</th>
+                                    @*<th>净重(KG)</th>*@
+                                    <th>周转率</th>
+                                    <th>单位</th>
+                                    <th>状态</th>
+                                    <th>分类时限(天)</th>
+                                    <th>创建时间</th>
+                                    <th>更新人</th>
+                                    <th>更新时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in DataList">
+                                    <td class="border-right"><a href="#" ng-click="EditMaterial(item)">{{item.materiaL_CODE}}</a></td>
+                                    <td class="border-right" style="width:300px;"><a href="#" ng-click="EditMaterial(item)">{{item.materiaL_NAME}}</a></td>
+                                    <td class="border-right">{{item.typE_ID|FormatMaterialType}}</td>
+                                    @*<td class="border-right"><a href="#" ng-click="EditMaterial(item)">{{item.specification}}</a></td>*@
+                                    @*<td class="border-right"><a href="#" ng-click="EditMaterial(item)">{{item.model}}</a></td>*@
+                                    <td class="border-right">{{item.conversioN_RATE}}</td>
+                                    <td class="border-right">{{item.chart}}</td>
+                                    @*<td class="border-right"><a href="#" ng-click="EditMaterial(item)">{{item.abc}}类</a></td>*@
+                                    <td class="border-right">{{item.uniT_ID|FormatUnitData}}</td>
+                                    <td class="border-right">{{item.status}}</td>
+                                    <td class="border-right">{{item.daY_STOCK}}</td>
+                                    <td class="border-right">{{item.datE_CREATE}}</td>
+                                    <td class="border-right">{{item.changeD_ID}}</td>
+                                    <td class="border-right">{{item.datE_CHANGED}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="panel-footer">
+                        <div id="PageInfo"> </div>
+                        <div id="Pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!--modal--模态框 系统菜单的新增 -->
+<script type="text/ng-template" id="myModelContent.html">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="cancel()" aria-hidden="true">&times;</button>
+        <h4 class="modal-title">编辑物料信息</h4>
+    </div>
+    <div class="modal-body form-horizontal">
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">物料名称</label>
+            <div class="col-md-4 col-sm-4 ">
+                <input type="text" id="ModelmateriaL_NAME" ng-model="Model.materiaL_CODE" class="form-control" placeholder="物料名称">
+            </div>
+            <label for="name" class="col-md-2 col-sm-2 control-label">物料编码<strong style="color:red;">*</strong></label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="ModelmateriaL_CODE" ng-model="Model.materiaL_CODE" class="form-control" placeholder="物料编码">
+            </div>
+        </div>
+
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">物料类别</label>
+            <div class="col-md-4 col-sm-4">
+                <select ng-model="Model.typE_ID" class="form-control">
+                    <option value="">--请选择--</option>
+                    @foreach (var item in ViewBag.MaterialTypeData as IEnumerable<Enfon.EntityDataModel.EFWMS_MATERIALTYPE>)
+                    {
+                        <option value="@item.TYPE_ID">@item.TYPE_NAME</option>
+                    }
+                </select>
+            </div>
+            <label for="name" class="col-md-2 col-sm-2 control-label">满盘数量(件)<strong style="color:red;">*</strong></label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="Modelhigh" ng-model="Model.high" class="form-control" placeholder="满盘数量(件)">
+            </div>
+            @*<label for="name" class="col-md-2 col-sm-2 control-label">特征码</label>
+        <div class="col-md-4 col-sm-4">
+            <input type="text" id="Modelchart" ng-model="Model.chart" class="form-control" placeholder="特征码">
+        </div>*@
+        </div>
+
+        @*<div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">型号</label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="Modelmodel" ng-model="Model.model" class="form-control" placeholder="型号">
+            </div>
+            <label for="name" class="col-md-2 col-sm-2 control-label">规格型号</label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="Modelspecification" ng-model="Model.specification" class="form-control" placeholder="规格型号">
+            </div>
+        </div>*@
+
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">物流单位</label>
+            <div class="col-md-4 col-sm-4">
+                <select ng-model="Model.uniT_ID" class="form-control">
+                    <option value="">--请选择--</option>
+                    @foreach (var item in ViewBag.UnitData as IEnumerable<Enfon.EntityDataModel.EFWMS_UNIT>)
+                    {
+                        <option value=@item.UNIT_ID>@item.UNITE_NAME</option>
+                    }
+                </select>
+            </div>
+
+            <label for="name" class="col-md-2 col-sm-2 control-label">转换率<strong style="color:red;">*</strong></label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="ModelconversioN_RATE" ng-model="Model.conversioN_RATE" class="form-control" placeholder="排序号">
+            </div>
+            @*<label for="name" class="col-md-2 col-sm-2 control-label">转换率(kg)</label>
+        <div class="col-md-4 col-sm-4">
+            <input type="text" id="ModelconversioN_RATE" ng-model="Model.conversioN_RATE" class="form-control" placeholder="转换率(kg)">
+        </div>*@
+        </div>
+
+        <div class="form-group has-success has-feedback input-group-sm">
+
+            <label for="name" class="col-md-2 col-sm-2 control-label">分类时限(天)<strong style="color:red;">*</strong></label>
+            <div class="col-md-4 col-sm-4">
+                <input type="text" id="ModeldaY_STOCK" ng-model="Model.daY_STOCK" class="form-control" value="1">
+            </div>
+
+            <label for="name" class="col-md-2 col-sm-2 control-label">启用状态</label>
+            <div class="col-md-4 col-sm-4">
+                <select ng-model="Model.status" class="form-control">
+                    <option value="Y">启用</option>
+                    <option value="N">停用</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+    <div id="div2" class="modal-footer">
+        <a href="#" class="btn btn-default" ng-click="cancel()">关闭</a>
+        <a href="#" class="btn btn-primary" ng-click="SaveMaterial()">保存</a>
+        <a href="#" ng-show="Model.materiaL_ID" class="btn btn-danger" ng-click="DeleteMaterial()">删 除</a>
+    </div>
+</script>
+
+<environment include="Development">
+    <script src="~/js/angular/angular.js"></script>
+    <script src="~/js/angular/angular-ui-bootstrap_0.11.2_ui-bootstrap-tpls.js"></script>
+</environment>
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/Dist/angular.min.js"></script>
+</environment>
+
+@section scripts{
+    <script type="text/javascript">
+
+    var typeData = @Json.Serialize(ViewBag.MaterialTypeData );
+    var unitData = @Json.Serialize(ViewBag.UnitData);
+
+    var Loading;
+    var myApp = angular.module("myApp", ['ui.bootstrap']);
+    myApp.PageNO = 1;
+
+   //自定义Filter对MaterialType进行格式化
+   myApp.filter("FormatMaterialType", function () {
+      return function (val)
+       {
+        var result = "";
+        $.each(typeData, function (index, item) {
+            if (item.typE_CODE == val)
+            {
+                result = item.typE_NAME;
+                return;
+            }
+        });
+        return result;
+      }
+    });
+    //自定义Filter对MaterialType进行格式化
+   myApp.filter("FormatUnitData", function () {
+        return function (val) {
+            var result = "";
+            $.each(unitData, function (index, item) {
+                if (item.uniT_CODE == val) {
+                    result = item.unitE_NAME;
+                    return;
+                }
+            });
+            return result;
+        }
+    });
+   //ajax的参数定义
+   myApp.config(function ($httpProvider) {
+        $httpProvider.defaults.transformRequest = function (obj) {
+        var str = [];
+            for (var p in obj) {
+            str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+        }
+        return str.join("&");
+    };
+        $httpProvider.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded; charset=utf-8';
+});
+   //
+   myApp.controller("myCtrl_DataList", function ($scope, $http, $log, $modal) {
+    InitOption();
+    //菜单的新增事件
+    $scope.NewMaterial = function () {
+        $scope.NewModel = {
+            "materiaL_ID": "",
+            "materiaL_CODE": "",
+            "materiaL_NAME": "",
+            "typE_ID": "",
+            "uniT_ID": "",
+            "barcode": "",
+            "conversioN_RATE":1,
+            "statistiC_UNIT": "",
+            "specification": "",
+            "model": "",
+            "chart": "",
+            "picture": "",
+            "length": "",
+            "width": "",
+            "high": "",
+            "weight": "",
+            "abc": "",
+            "safE_STOCK": "",
+            "weighT_STOCK": "",
+            "loW_STOCK": "",
+            "daY_STOCK": "1",
+            "sort": "",
+            "status": "Y",
+            "createR_NAME": "",
+            "datE_CHANGED": "",
+            "changeD_ID": "",
+            "changeD_NAME": "",
+            "extenD_ID": "",
+            "extenD1": "",
+            "extenD2": "",
+            "extenD3": "",
+            "extenD4": "",
+            "extenD5": "",
+            "extenD6": "",
+            "supplieR_ID": ""
+        };
+        var modalInstance = $modal.open({
+            templateUrl: 'myModelContent.html',
+            controller: 'ModalInstanceCtrl', // specify controller for modal
+            size: 'lg',
+            resolve:
+                {
+                    EditModel: function () {
+                        return $scope.NewModel;
+                    }
+                }
+        });
+        // modal return result
+        modalInstance.result.then(function () {
+            initData();
+        }, function () {
+            $log.info('Modal dismissed at: ' + new Date())
+        });
+    };
+      //对话框 修改菜单的事件
+    $scope.EditMaterial = function (EditModel)
+    {
+        var modalInstance = $modal.open({
+            templateUrl: 'myModelContent.html',
+                    controller: 'ModalInstanceCtrl', // specify controller for modal
+                    size: 'lg',                      //'lg'、''、'sm'
+                    resolve:
+            {
+                EditModel: function ()
+                {
+                    return EditModel;
+                }
+            }
+        });
+        //modal return result
+        modalInstance.result.then(function (EditModel) {
+                    $scope.EditModel = EditModel;
+            initData();
+            layer.msg("对物料信息保存成功！", { icon: 1 });
+
+        }, function () {
+                    $log.info('Modal dismissed at: ' + new Date())
+                });
+     };
+    //页面的数据加载事件
+    var initData = function () {
+        $scope.DataList = {};
+        var SeachData = JSON.stringify($scope.SearchData);
+        if (SeachData == undefined) { SeachData = "";}
+
+        var param = {
+            "page": myApp.PageNO,
+            "JsonModel1": SeachData
+        };
+
+        //Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+          $http(
+              {
+                  method: "Post",
+                  url: "/BaseMat/Query",
+                  data: param
+              }).then(function mySuccess(result) {
+                  $scope.DataList = result.data.list;
+                  pageEvent(result.data.pageSetting);
+                  layer.close(Loading);
+
+              }, function myError(result) {
+                  $scope.respData = resp.statusText;
+                     layer.close(Loading);
+               });
+     };
+    //页面的生成分面事件
+    var pageEvent = function (PageSet) {
+              $("#PageInfo").html("当前第" + PageSet.pageNo + "页，每页" + PageSet.pageSize + "条记录，总有" + PageSet.totalPage + "页，总有" + PageSet.totalRowsCount + "条记录");
+              $("#Pagination").pagination(PageSet.totalRowsCount, {
+                  callback: PageCallback,  //PageCallback() 为翻页调用次函数。
+                  prev_text: "« 上一页",
+                  next_text: "下一页 »",
+                  items_per_page: PageSet.pageSize,
+                  num_edge_entries: 2,         //两侧首尾分页条目数
+                  num_display_entries: 6,      //连续分页主体部分分页条目数
+                  current_page: PageSet.pageNo - 1 //当前页索引
+              });
+     };
+       //分页的相关事件
+    var PageCallback = function (index, obj) {
+         myApp.PageNO = index + 1;;
+        initData();
+     };
+        //页面的加载事件
+       initData();
+       //查询事件
+       $scope.searchEvent = function () {
+           myApp.PageNO = 1;
+          initData();
+       };
+ });
+
+   //模态框的定义及相关事件的实现
+   myApp.controller('ModalInstanceCtrl', function ($scope, $http, $modalInstance, EditModel) {
+    $scope.Model = EditModel;
+    $scope.IsPostting = false;
+    $scope.DeleteMaterial = function ()
+    {
+       if (!$scope.IsPostting) {
+           $scope.IsPostting = true;
+           var data = {
+               "JsonModel1": JSON.stringify($scope.Model)
+           }
+            layer.confirm("对物料-【" + $scope.Model.materiaL_NAME + "】进行删除，确定删除？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+            $http(
+                {
+                    url: "/BaseMat/Delete",
+                    method: "Post",
+                    data: data
+                }).then(function mySuccess(result) {
+                    if (result.data.isSuccess) {
+                        layer.msg("对物料-【" + $scope.Model.materiaL_NAME + "】进行删除成功！", { icon: 1 });
+                        $modalInstance.close($scope.Model);
+                    }
+                    else
+                    {
+                        layer.msg("对物料-【" + $scope.Model.materiaL_NAME + "】进行删除失败！", { icon: 3 });
+                    }
+                    $scope.IsPostting = false;
+                }, function myError(result) {
+                    $scope.respData = resp.statusText;
+                    layer.msg("对物料-【" + $scope.Model.materiaL_NAME + "】进行删除失败！", { icon: 3 });
+                    $scope.IsPostting = false;
+                });
+            }, function () { layer.closeAll(); $scope.IsPostting = false; });
+        }
+    };
+    // ok click
+    $scope.SaveMaterial = function () {
+            if (!$scope.IsPostting) {
+                $scope.IsPostting = true; var reg = /^[1-9]+[0-9]*]*$/;
+                //if (!$scope.Model.materiaL_NAME) {
+                //    layer.tips('"物料维护：物料名称,不能为空！', '#ModelmateriaL_NAME', { tips: [1, 'black'] });
+                //    $scope.IsPostting = false; return;
+                //}
+                if (!$scope.Model.materiaL_CODE) {
+                    layer.tips('"物料维护：物料编码,不能为空！', '#ModelmateriaL_CODE', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if ($scope.Model.conversioN_RATE && !reg.test($scope.Model.conversioN_RATE))
+                {
+                    layer.tips('"物料维护：转换率,不是数字！', '#ModelconversioN_RATE', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if ($scope.Model.high && !reg.test($scope.Model.high)) {
+                    layer.tips('"物料维护：满盘数量,不是数字！', '#Modelhigh', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if ($scope.Model.daY_STOCK && !reg.test($scope.Model.daY_STOCK)) {
+                    layer.tips('"物料维护：分类时限,不是数字！', '#ModeldaY_STOCK', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if ($scope.Model.safE_STOCK && !reg.test($scope.Model.safE_STOCK)) {
+                    layer.tips('"物料维护：呆滞期,不是数字！', '#ModelsafE_STOCK', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if ($scope.Model.sort && !reg.test($scope.Model.sort)) {
+                    layer.tips('"物料维护：排序号,不是数字！', '#Modelsort', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                var ActionUrl = "";
+                if ($scope.Model.materiaL_ID == "") {
+                    ActionUrl = "/BaseMat/Add";
+                }
+                else {
+                    ActionUrl = "/BaseMat/Edit";
+                }
+
+                var data = {
+                    "JsonModel1": JSON.stringify($scope.Model)
+                }
+
+
+                layer.confirm("对物料信息进行保存，确定保存？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $http(
+                        {
+                            url: ActionUrl,
+                            method: "Post",
+                            data: data
+                        }).then(function mySuccess(result) {
+                            if (result.data.isSuccess)
+                            {
+                                layer.msg("对物料信息进行保存成功！", { icon: 1 });
+                                $modalInstance.close($scope.Model);
+                            }
+                            else {
+                                layer.msg("对物料信息进行保存失败！", { icon: 3 });
+                            }
+                            $scope.IsPostting = false;
+                        }, function myError(result) {
+                            $scope.respData = resp.statusText;
+                            layer.msg("对物料信息进行保存失败！", { icon: 3 });
+                            $scope.IsPostting = false;
+                        });
+                }, function () { layer.closeAll(); $scope.IsPostting = false; });
+            }
+        };
+    // cancel click
+    $scope.cancel = function ()
+    {
+        $modalInstance.dismiss('cancel');
+    }
+    });
+    </script>
+}
+

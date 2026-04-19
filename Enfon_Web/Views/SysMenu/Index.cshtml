@@ -1,0 +1,441 @@
+﻿@{
+    ViewData["Title"] = "系统菜单管理";
+}
+
+<!--中间要内容栏-->
+<section id="page-content" style="margin-left:0px">
+    <div ng-controller="myCtrl_DataList" class="body-content animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow no-overflow ">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h5>
+                                <i class="fa fa-list-alt"></i> 系统管理--<span>菜单管理</span>
+                            </h5>
+                        </div>
+
+                        <div class="pull-right">
+                            <button class="Query btn btn-sm" ng-click="searchEvent()" data-toggle="tooltip" data-placement="top" data-title="查询"><i class="fa fa-search fa-2x"></i></button>
+                            <button class="Add btn btn-sm" ng-click="NewSysMenu()" data-container="body" data-toggle="tooltip" data-placement="top" data-title="新增"><i class="fa fa-plus-square fa-2x"></i></button>
+                            <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-up fa-2x"></i></button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div><!-- /.panel-heading -->
+                    <div class="panel-body bs-docs-example form-inline text-right">
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon3">菜单名称</span>
+                            <input id="Menu_Name" ng-model="SearchData.Name" type="text" class="form-control" placeholder="菜单名称" />
+                        </span>
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon3">页面路由</span>
+                            <input id="Link_Image" ng-model="SearchData.Link_Image" type="text" class="form-control" placeholder="页面路由" />
+                        </span>
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon2">是否有效</span>
+                            <select id="sltIsVisible" ng-model="SearchData.IsVisible" class="form-control">
+                                <option value="">--请选择--</option>
+                                @foreach (var item in ViewBag.ValidList as IEnumerable<Enfon.EntityDataModel.SYS_PARAMS>)
+                                {
+                                    <option value="@item.PARAM_CODE">@item.PARAM_NAME</option>
+                                }
+                            </select>
+                        </span>
+                    </div>
+                    @*<div class="panel-body" style="padding-top:1px">*@
+                    <div class="form-horizontal">
+                        <table class="table table-striped table-inverse border ">
+                            <thead>
+                                <tr>
+                                    <th>菜单名称</th>
+                                    <th>分组</th>
+                                    <th>类型</th>
+                                    <th>路由</th>
+                                    <th>是否有效</th>
+                                    <th>排序</th>
+                                    <th>权限集</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in DataList">
+                                    <td class="border-right">{{item.name}}</td>
+                                    <td class="border-right">{{item.nodetype}}</td>
+                                    <td class="border-right">{{item.funcno}}</td>
+                                    <td class="border-right">{{item.linK_IMAGE}}</td>
+                                    @*<td class="border-right">{{ConvertVisible(item.isvisible)}}</td>*@
+                                    @*<td class="border-right">{{item.isvisible|FormatVisible}}</td>*@
+                                    <td class="border-right">{{item.isvisible}}</td>
+                                    <td class="border-right">{{item.sortno}}</td>
+                                    <td class="border-right">{{item.operations}}</td>
+                                    <td class="text-center">
+                                        <a href="#" ng-click="EditSysMenu(item)" class="Edit btn btn-primary btn-xs" data-toggle="tooltip" data-placement="top"><i class="fa fa-pencil"></i><span class="glyphicon-class">编辑</span></a>
+                                        <a href="#" ng-click="DeleteModel(item)" class="Delete btn btn-danger btn-xs" data-toggle="tooltip" data-placement="top"><i class="fa fa-times"></i><span class="glyphicon-class">删除</span></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="panel-footer">
+                        <div id="PageInfo"> </div>
+                        <div id="Pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--modal--模态框 系统菜单的新增 -->
+<script type="text/ng-template" id="myModelContent.html">
+    <div class="modal-header">
+        <button type="button" class="close" ng-click="cancel()" aria-hidden="true">&times;</button>
+        <h4 class="modal-title">编辑系统菜单</h4>
+    </div>
+    <div class="modal-body form-horizontal">
+        <div ng-show="{{Model.funC_ID}}" class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">菜单编号</label>
+            <div class="col-sm-10">
+                <label class="control-label">{{Model.funC_ID}}</label>
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">定义编码</label>
+            <div class="col-sm-10">
+                <input type="text" id="Modelfuncno" style="width:300px;" ng-model="Model.funcno" class="form-control" placeholder="定义编码">
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">菜单名称</label>
+            <div class="col-sm-10">
+                <input type="text" id="Modelname" style="width:300px;" ng-model="Model.name" class="form-control" placeholder="菜单名称">
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">菜单类型</label>
+            <div class="col-sm-10">
+                <select ng-model="Model.nodetype" class="form-control" style="width:300px;">
+                    <option value="GROUP">根节点</option>
+                    <option value="ITEM">子节点</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">父类节点</label>
+            <div class="col-sm-10">
+                <select ng-model="Model.ParentInfo" class="form-control" style="width:300px;">
+                    <option value="">--请选择--</option>
+                    @foreach (var item in ViewBag.DataList as IEnumerable<Enfon.EntityDataModel.SYS_FUNTREE>)
+                    {
+                        <option value="@item.FUNCNO">@item.NAME</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">路由地址</label>
+            <div class="col-sm-10">
+                <input type="text" ng-model="Model.linK_IMAGE" class="form-control" placeholder="路由地址" style="width:300px;">
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">排序号</label>
+            <div class="col-sm-10">
+                <input type="text" id="Modelsortno" ng-model="Model.sortno" class="form-control" placeholder="排序号" style="width:300px;" data-inputmask="'alias': 'decimal', 'groupSeparator': ',', 'autoGroup': true">
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">权限集</label>
+            <div class="col-sm-10">
+                <input type="text" id="Modelsortno" ng-model="Model.operations" class="form-control" placeholder="权限集" style="width:300px;" data-inputmask="'alias': 'decimal', 'groupSeparator': ',', 'autoGroup': true">
+            </div>
+        </div>
+        <div class="form-group has-success has-feedback input-group-sm">
+            <label for="name" class="col-md-2 col-sm-2 control-label">是否有效</label>
+            <div class="col-sm-10">
+                <select ng-model="Model.isvisible" class="form-control" style="width:300px;">
+                    @foreach (var item in ViewBag.ValidList as IEnumerable<Enfon.EntityDataModel.SYS_PARAMS>)
+                    {
+                        <option value="@item.PARAM_CODE">@item.PARAM_NAME</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div id="div2" class="modal-footer">
+        <a href="#" class="btn btn-default" ng-click="cancel()">关闭</a>
+        <a href="#" class="btn btn-primary" ng-click="ok()">保存</a>
+    </div>
+</script>
+
+<environment include="Development">
+    <script src="~/js/angular/angular.js"></script>
+    <script src="~/js/angular/angular-ui-bootstrap_0.11.2_ui-bootstrap-tpls.js"></script>
+</environment>
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/Dist/angular.min.js"></script>
+</environment>
+
+@section scripts{
+    <script type="text/javascript">
+    var Loading;
+    var myApp = angular.module("myApp", ['ui.bootstrap']);
+    myApp.PageNO = 1;
+
+    //ajax的参数定义
+    myApp.config(function ($httpProvider) {
+        $httpProvider.defaults.transformRequest = function (obj) {
+            var str = [];
+            for (var p in obj) {
+                str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+            }
+            return str.join("&");
+        };
+        $httpProvider.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded; charset=utf-8';
+    });
+
+
+    //
+    myApp.controller("myCtrl_DataList", function ($scope, $http, $log, $modal) {
+
+        InitOption();
+        var ValidData = @Json.Serialize(ViewBag.ValidList);
+        //定义格式化业务类型的方法
+        $scope.ConvertVisible = function (val) {
+                $.each(ValidData, function (index, item) {
+                    if (item.paraM_CODE == val) {
+                        result = item.paraM_NAME;
+                        return;
+                    }
+                })
+                return result;
+            }
+
+        //菜单的新增事件
+        $scope.NewSysMenu = function () {
+            $scope.NewModel = {
+                "funC_ID": "",
+                "funcno": "",
+                "name": "",
+                "nodetype": "",
+                "releasedate": "",
+                "funcidefine": "",
+                "sortno": 1,
+                "isvisible": "Y",
+                "suB_SYSTEM": "",
+                "operations": "",
+                "linK_IMAGE": ""
+            };
+            var modalInstance = $modal.open({
+                templateUrl: 'myModelContent.html',
+                controller: 'ModalInstanceCtrl', // specify controller for modal
+                //size:,
+                resolve: {
+                    EditModel: function () {
+                        return $scope.NewModel;
+                    }
+                }
+            });
+            // modal return result
+            modalInstance.result.then(function (selectedItem) {
+                initData();
+                layer.msg("对菜单进行保存成功！", { icon: 1 });
+            }, function () {
+                $log.info('Modal dismissed at: ' + new Date())
+            });
+        };
+
+        //对话框 修改菜单的事件
+        $scope.EditSysMenu = function (model) {
+            var EditModel = angular.copy(model);
+
+            $.each(ValidData, function (index, item) {
+                if (EditModel.isvisible == item.paraM_NAME) {
+                    EditModel.isvisible = item.paraM_CODE;
+                }
+            })
+
+            EditModel.ParentInfo = EditModel.funcno.substring(0, EditModel.funcno.lastIndexOf('.'));
+            if (EditModel.nodetype == "ITEM" || EditModel.nodetype == "WEBFORM") {
+                EditModel.funcno = EditModel.funcno.substring(EditModel.funcno.lastIndexOf('.') + 1);
+            }
+            var modalInstance = $modal.open({
+                templateUrl: 'myModelContent.html',
+                controller: 'ModalInstanceCtrl', // specify controller for modal
+                resolve:
+                    {
+                        EditModel: function () {
+                            return EditModel;
+                        }
+                    }
+            });
+            //modal return result
+            modalInstance.result.then(function (EditModel) {
+                $scope.EditModel = EditModel;
+                initData();
+                layer.msg("对菜单进行保存成功！", { icon: 1 });
+            }, function () {
+                $log.info('Modal dismissed at: ' + new Date())
+            });
+        };
+
+        //页面的数据加载事件
+        var initData = function () {
+            $scope.DataList = {};
+            var SeachData = JSON.stringify($scope.SearchData);
+            if (SeachData == undefined) { SeachData = ""; }
+            var param = {
+                "Page": myApp.PageNO,
+                "PageSize":20,
+                "JsonModel1": SeachData
+            };
+
+            //Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+            $http(
+                {
+                    method: "Post",
+                    url: "/SysMenu/Query",
+                    data: param
+                }).then(function mySuccess(result) {
+                    $scope.DataList = result.data.list;
+                    pageEvent(result.data.pageSetting);
+                    layer.close(Loading);
+                }, function myError(result) {
+                    $scope.respData = resp.statusText;
+                    layer.close(Loading);
+                });
+        };
+
+        //页面的生成分面事件
+        var pageEvent = function (PageSet) {
+            $("#PageInfo").html("当前第" + PageSet.pageNo + "页，每页" + PageSet.pageSize + "条记录，总有" + PageSet.totalPage + "页，总有" + PageSet.totalRowsCount + "条记录");
+            $("#Pagination").pagination(PageSet.totalRowsCount, {
+                callback: PageCallback,  //PageCallback() 为翻页调用次函数。
+                prev_text: "« 上一页",
+                next_text: "下一页 »",
+                items_per_page: PageSet.pageSize,
+                num_edge_entries: 2,         //两侧首尾分页条目数
+                num_display_entries: 6,      //连续分页主体部分分页条目数
+                current_page: PageSet.pageNo - 1 //当前页索引
+            });
+        };
+        //分页的相关事件
+        var PageCallback = function (index, obj) {
+            myApp.PageNO = index + 1;
+            initData();
+        };
+        //页面的加载事件
+        initData();
+
+        //查询事件
+        $scope.searchEvent = function () {
+            myApp.PageNO = 1;
+            initData();
+        };
+
+        //排序事件
+        $scope.orderCol = function (o) {
+            $scope.orderProp = o;
+        };
+
+        //删除事件
+        $scope.DeleteModel = function (model) {
+            $scope.model = model;
+            var data = {
+                "JsonModel1": JSON.stringify(model)
+            }
+            layer.confirm("对菜单名称-【" + model.name + "】进行删除，确定删除？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                $http(
+                    {
+                        method: "Post",
+                        url: "/SysMenu/Delete",
+                        data: data
+                    }).then(function mySuccess(result) {
+                        if (result.data.isSuccess) {
+                            initData();
+                            layer.msg("对菜单名称-【" + model.name + "】，删除成功！", { icon: 1 });
+                        }
+                        else {
+                            layer.msg("对菜单名称-【" + model.name + "】，删除失败！", { icon: 3 });
+                        }
+
+                    }, function myError(result) {
+                        $scope.respData = resp.statusText;
+                        layer.msg("对菜单名称-【" + model.name + "】，删除失败！", { icon: 3 });
+                    });
+            }, function () { layer.closeAll(); });
+        };
+
+    });
+
+    //模态框的定义及相关事件的实现
+    myApp.controller('ModalInstanceCtrl', function ($scope, $http, $modalInstance, EditModel) {
+        $scope.Model = EditModel;
+        $scope.IsPostting = false;
+        // ok click
+        $scope.ok = function () {
+            if (!$scope.IsPostting) {
+                $scope.IsPostting = true;
+                if (!$scope.Model.funcno) {
+                    layer.tips('"系统菜单：定义编码,不能为空！', '#Modelfuncno', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if (!$scope.Model.name) {
+                    layer.tips('"系统菜单：菜单名称,不能为空！', '#Modelname', { tips: [1, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+                if (!$scope.Model.sortno && !isNaN($scope.Model.sortno)) {
+                    layer.tips('"系统菜单：排序号,不是数字！', '#Modelsortno', { tips: [3, 'black'] });
+                    $scope.IsPostting = false; return;
+                }
+
+                if ($scope.Model.nodetype == "ITEM" || $scope.Model.nodetype == "WEBFORM") {
+                    $scope.Model.funcno = $scope.Model.ParentInfo + "." + $scope.Model.funcno;
+                }
+                $scope.ModelData = $scope.Model;
+                $scope.postData = angular.copy($scope.Model);
+                delete $scope.postData.ParentInfo;
+                var ActionUrl = "";
+
+                //$modalInstance.close($scope.Model);
+                if ($scope.Model.funC_ID == "") {
+                    ActionUrl = "/SysMenu/Add";
+                }
+                else { ActionUrl = "/SysMenu/Edit"; }
+
+                var data = {
+                    "JsonModel1": JSON.stringify($scope.Model),
+                    "Id": $scope.Model.ParentInfo
+                }
+
+                layer.confirm("对菜单进行保存，确定保存？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $http(
+                        {
+                            url: ActionUrl,
+                            method: "Post",
+                            data: data
+                        }).then(function mySuccess(result) {
+                            if (result.data.isSuccess) {
+                                layer.msg("对菜单进行保存成功！", { icon: 1 });
+                                $modalInstance.close($scope.postData);
+                            }
+                            else {
+                                layer.msg("对菜单进行保存失败！", { icon: 3 });
+                            }
+                            $scope.IsPostting = false;
+                        }, function myError(result) {
+                            $scope.respData = resp.statusText;
+                            layer.msg("对菜单进行保存失败！", { icon: 3 });
+                            $scope.IsPostting = false;
+                        });
+                }, function () { layer.closeAll(); $scope.IsPostting = false; });
+            }
+        };
+        // cancel click
+        $scope.cancel = function () {
+            $modalInstance.dismiss('cancel');
+        }
+    });
+    </script>
+}

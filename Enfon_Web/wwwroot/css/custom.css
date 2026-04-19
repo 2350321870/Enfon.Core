@@ -1,0 +1,85 @@
+/* here you can put your own css to customize and override the theme */
+.Search_Span
+{
+    display:inline-block;
+    height:35px;
+    margin-top:5px;
+}
+.min_div_1024
+{
+    min-width:1024px;
+}
+.min_div_400
+{
+    min-width:400px;
+}
+.min_div_220
+{
+   min-width:220px;
+}
+.MyBorder
+{
+    line-height: 1.4;
+    border: 1px solid #DDD;
+    background-color: white;
+}
+.MyBorder_right
+{
+    line-height: 1.4;
+    border-right:1px solid #DDD;
+    background-color: white;
+}
+.MyBorder_top
+{
+    line-height: 1.4;
+    border-top:1px solid #DDD;
+    background-color: white;
+}
+.MyBorder_left
+{
+    line-height: 1.4;
+    border-left:1px solid #DDD;
+    background-color: white;
+}
+.MyBorder_bottom
+{
+    line-height: 1.4;
+    border-bottom:1px solid #DDD;
+    background-color: white;
+}
+
+/*==============以下是业务相关的样式====================*/
+/*权限*/
+.permission-list {
+    border: solid 1px #eee;
+}
+
+    .permission-list > dt {
+        background-color: #efefef;
+        padding: 5px 10px
+    }
+
+    .permission-list > dd {
+        padding: 10px;
+        padding-left: 30px
+    }
+
+        .permission-list > dd > dl {
+            /*border-bottom: solid 1px #eee;*/
+            padding: 5px 0
+        }
+
+            .permission-list > dd > dl > dt {
+                display: inline-block;
+                float: left;
+                white-space: nowrap;
+                width: 100px
+            }
+
+            .permission-list > dd > dl > dd {
+                margin-left: 100px;
+            }
+
+                .permission-list > dd > dl > dd > label {
+                    padding-right: 10px
+                }

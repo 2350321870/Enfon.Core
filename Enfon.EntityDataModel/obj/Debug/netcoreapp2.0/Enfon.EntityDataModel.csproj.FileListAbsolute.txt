@@ -1,0 +1,16 @@
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.deps.json
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.runtimeconfig.json
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.runtimeconfig.dev.json
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.Common.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\bin\Debug\netcoreapp2.0\Enfon.Common.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.csproj.AssemblyReference.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.GeneratedMSBuildEditorConfig.editorconfig
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.AssemblyInfoInputs.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.AssemblyInfo.cs
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.csproj.CoreCompileInputs.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.EntityDataModel.genruntimeconfig.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.EntityDataModel\obj\Debug\netcoreapp2.0\Enfon.En.7D19CA0F.Up2Date

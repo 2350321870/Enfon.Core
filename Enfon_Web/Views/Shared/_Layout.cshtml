@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html >
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>WMS管理系统</title>
+    <environment include="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/fonts/cfei.css" />
+        <link rel="stylesheet" href="~/Content/animate.css/animate.min.css" />
+        <link rel="stylesheet" href="~/css/reset.css" />
+        <link rel="stylesheet" href="~/Content/fontawesome/css/fontawesome.css" />
+        <link rel="stylesheet" href="~/css/components.css" />
+        <link rel="stylesheet" href="~/css/themes/default.theme.css" />
+        <link rel="stylesheet" href="~/css/layout.css" />
+        <link rel="stylesheet" href="~/css/custom.css" />
+        <link rel="stylesheet" href="~/Content/pagination/pagination.css" />
+        <link rel="stylesheet" href="~/css/animate.css" />
+        <link rel="stylesheet" href="~/css/loading.css" />
+        <link rel="stylesheet" href="~/css/global.css" />
+        @*<link rel="stylesheet" href="~/css/whview/app.css" />
+        <link rel="stylesheet" href="~/css/whview/base.css"  />*@
+        <link rel="stylesheet" href="~/Treeview/jquery.treeview.css" />
+        <link rel="stylesheet" href="~/lib/spinner/bootstrap-spinner.min.css" />
+        <link href="~/lib/jquery.searchableSelect/jquery.searchableSelect.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/fonts/cfei.css" />
+        <link rel="stylesheet" href="~/Content/animate.css/animate.min.css" />
+        <link rel="stylesheet" href="~/css/reset.css" />
+        <link rel="stylesheet" href="~/Content/fontawesome/css/fontawesome.css" />
+        <link rel="stylesheet" href="~/css/components.css" />
+        <link rel="stylesheet" href="~/css/themes/default.theme.css" />
+        <link rel="stylesheet" href="~/css/layout.css" />
+        <link rel="stylesheet" href="~/css/custom.css" />
+        <link rel="stylesheet" href="~/Content/pagination/pagination.css" />
+        <link rel="stylesheet" href="~/css/animate.css" />
+        <link rel="stylesheet" href="~/css/loading.css" />
+        <link rel="stylesheet" href="~/css/global.css" />
+        @*<link rel="stylesheet" href="~/css/whview/app.css" />
+        <link rel="stylesheet" href="~/css/whview/base.css"  />*@
+        <link rel="stylesheet" href="~/Treeview/jquery.treeview.css" />
+        <link rel="stylesheet" href="~/lib/spinner/bootstrap-spinner.min.css" />
+        <link href="~/lib/jquery.searchableSelect/jquery.searchableSelect.css" rel="stylesheet" />
+        <link href="~/lib/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+
+    </environment>
+
+    @RenderSection("head", required: false)
+</head>
+<body ng-app="myApp" class="page-session page-sound page-header-fixed page-sidebar-fixed demo-dashboard-session">
+    <section id="wrapper">
+        @RenderBody()
+    </section>
+    <div id="back-top" class="animated pulse circle">
+        <i class="fa fa-angle-up"></i>
+    </div>
+    @*中间底部的状态栏*@
+    @Html.Partial("PartialFooterContent")
+    <environment include="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/js/jquery-nicescroll/jquery.nicescroll.min.js"></script>
+        <script src="~/js/jquery-cookie/jquery.cookie.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+        <script src="~/lib/DatePicker/WdatePicker.js"></script>
+        <script src="~/Content/Common/Enfon_Common.js"></script>
+        <script src="~/js/layer/layer.js"></script>
+        <script src="//cdn.polyfill.io/v1/polyfill.min.js"></script>
+        @*<script src="~/js/common.js"></script>*@
+        <script src="~/Treeview/jquery.treeview.js"></script>
+        <script src="~/Content/pagination/jquery.pagination.js"></script>
+        <script src="~/js/loading.js"></script>
+        <script src="~/lib/jquery.searchableSelect/jquery.searchableSelect.js"></script>
+        <script src="~/lib/spinner/jquery.spinner.min.js"></script>
+        <script src="~/lib/bootstrap-fileinput/js/fileinput.js"></script>
+        <script src="~/lib/bootstrap-fileinput/js/locales/zh.js"></script>
+        <script src="~/js/apps.js" asp-append-version="true"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/js/jquery-nicescroll/jquery.nicescroll.min.js"></script>
+        <script src="~/js/jquery-cookie/jquery.cookie.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+        <script src="~/lib/DatePicker/WdatePicker.js"></script>
+        <script src="~/Content/Common/Enfon_Common.js"></script>
+        <script src="~/js/layer/layer.js"></script>
+        @*<script src="~/js/common.js"></script>*@
+        <script src="~/Treeview/jquery.treeview.js"></script>
+        <script src="~/Content/pagination/jquery.pagination.js"></script>
+        <script src="~/js/loading.js"></script>
+        <script src="~/lib/jquery.searchableSelect/jquery.searchableSelect.js"></script>
+        <script src="~/lib/spinner/jquery.spinner.min.js"></script>
+        <script src="~/lib/bootstrap-fileinput/js/fileinput.js"></script>
+        <script src="~/lib/bootstrap-fileinput/js/locales/zh.js"></script>
+        <script src="~/js/apps.js" asp-append-version="true"></script>
+    </environment>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html >

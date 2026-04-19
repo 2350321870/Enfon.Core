@@ -1,0 +1,114 @@
+﻿.queryTable
+{
+	border:1px solid #99bbe8;
+	margin-top:10px;
+}
+
+.queryTable .tdTitle
+{
+	background-image:url('../images/hbg.gif'); 
+	height:20px;
+	border-bottom:1px solid #99bbe8;
+}
+
+.queryTable .tdTitleText
+{
+	font-weight:bold;
+	font-size:11px;
+	padding-left:5px;
+	float:left;
+}
+
+.queryTable .tdLabel
+{
+	text-align:right;
+	height:20px;
+	width:15%;
+	background-color:#f7f7f7;
+	padding-right:5px;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdValue
+{
+	text-align:left;
+	height:20px;
+	width:35%;
+	padding-left:5px;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdValueRight
+{
+	text-align:left;
+	height:20px;
+	width:35%;
+	padding-left:5px;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdLabel2
+{
+	text-align:right;
+	height:20px;
+	background-color:#f7f7f7;
+	padding-right:5px;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdValue2
+{
+	text-align:left;
+	height:20px;
+	padding-left:5px;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdValueRight2
+{
+	text-align:left;
+	height:20px;
+	padding-left:5px;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.queryTable .tdButton2
+{
+	height:20px;
+	background-color:#f7f7f7;
+}
+
+.queryTable .tdButton
+{
+	padding-left:200px;
+	height:20px;
+	background-color:#f7f7f7;
+	text-align:center;
+}
+
+.composeTable .composeTdLabel
+{
+    text-align:right;
+	height:20px;
+	padding-right:5px;
+	background-color:#f7f7f7;
+	border-left:1px dashed #99bbe8;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}
+
+.composeTable .composeTdLabelTop
+{
+    text-align:right;
+	height:20px;
+	padding-right:5px;
+	background-color:#f7f7f7;
+	border-top:1px dashed #99bbe8;
+	border-left:1px dashed #99bbe8;
+	border-right:1px dashed #99bbe8;
+	border-bottom:1px dashed #99bbe8;
+}

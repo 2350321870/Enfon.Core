@@ -1,0 +1,176 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
+    <UserSecretsId>e926e545-647e-4357-901e-94afab26f831</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="obj\**" />
+    <Compile Remove="wwwroot\新文件夹\**" />
+    <Content Remove="obj\**" />
+    <Content Remove="wwwroot\新文件夹\**" />
+    <EmbeddedResource Remove="obj\**" />
+    <EmbeddedResource Remove="wwwroot\新文件夹\**" />
+    <None Remove="obj\**" />
+    <None Remove="wwwroot\新文件夹\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Models\StockInModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="appsettings.Production.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BuildBundlerMinifier" Version="2.8.391" />
+    <PackageReference Include="EPPlus.Core" Version="1.5.4" />
+    <PackageReference Include="IdentityServer4" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.All" Version="2.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Features" Version="2.1.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="2.8.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="2.1.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.1.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.4" />
+    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+    <PackageReference Include="NPOI.Core.Extension" Version="1.0.0" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="2.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <DotNetCliToolReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Tools" Version="2.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Enfon.Common\Enfon.Common.csproj" />
+    <ProjectReference Include="..\Enfon.EntityDataModel\Enfon.EntityDataModel.csproj" />
+    <ProjectReference Include="..\Enfon.Wms.Bussiness.Helper\Enfon.Wms.Bussiness.Helper.csproj" />
+    <ProjectReference Include="..\Enfon.Wms.General.SysHelper\Enfon.Wms.General.SysHelper.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="appsettings.Production.json" />
+    <None Include="wwwroot\js\apps.js" />
+    <None Include="wwwroot\js\demo.js" />
+    <None Include="wwwroot\js\HanZiPinYin.js" />
+    <None Include="wwwroot\js\pages\blankon.animate.js" />
+    <None Include="wwwroot\js\pages\blankon.blog.js" />
+    <None Include="wwwroot\js\pages\blankon.calendar.js" />
+    <None Include="wwwroot\js\pages\blankon.chart.c3.js" />
+    <None Include="wwwroot\js\pages\blankon.chart.chartjs.js" />
+    <None Include="wwwroot\js\pages\blankon.chart.flot.js" />
+    <None Include="wwwroot\js\pages\blankon.chart.morris.js" />
+    <None Include="wwwroot\js\pages\blankon.dashboard.js" />
+    <None Include="wwwroot\js\pages\blankon.faq.js" />
+    <None Include="wwwroot\js\pages\blankon.form.advanced.js" />
+    <None Include="wwwroot\js\pages\blankon.form.element.js" />
+    <None Include="wwwroot\js\pages\blankon.form.layout.js" />
+    <None Include="wwwroot\js\pages\blankon.form.validation.js" />
+    <None Include="wwwroot\js\pages\blankon.form.wizard.js" />
+    <None Include="wwwroot\js\pages\blankon.form.wysiwyg.js" />
+    <None Include="wwwroot\js\pages\blankon.form.xeditable.js" />
+    <None Include="wwwroot\js\pages\blankon.gallery.js" />
+    <None Include="wwwroot\js\pages\blankon.layout.js" />
+    <None Include="wwwroot\js\pages\blankon.mail.js" />
+    <None Include="wwwroot\js\pages\blankon.maps.google.js" />
+    <None Include="wwwroot\js\pages\blankon.maps.icon.js" />
+    <None Include="wwwroot\js\pages\blankon.maps.vector.js" />
+    <None Include="wwwroot\js\pages\blankon.search.js" />
+    <None Include="wwwroot\js\pages\blankon.sign.js" />
+    <None Include="wwwroot\js\pages\blankon.sign.type2.js" />
+    <None Include="wwwroot\js\pages\blankon.slider.js" />
+    <None Include="wwwroot\js\pages\blankon.table.js" />
+    <None Include="wwwroot\js\pages\blankon.timeline.js" />
+    <None Include="wwwroot\js\pages\blankon.typography.js" />
+    <None Include="wwwroot\js\pages\blankon.widget.weather.js" />
+    <None Include="wwwroot\js\pages\blankon.widgets.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\fileinput.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\fileinput.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ar.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\az.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\bg.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ca.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\cr.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\cs.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\da.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\de.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\el.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\es.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\et.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\fa.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\fi.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\fr.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\gl.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\he.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\hu.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\id.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\it.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ja.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ka.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\kr.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\kz.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\LANG.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\lt.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\nl.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\no.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\pl.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\pt-BR.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\pt.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ro.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\ru.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\sk.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\sl.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\sv.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\th.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\tr.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\uk.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\uz.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\vi.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\zh-TW.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\locales\zh.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\piexif.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\piexif.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\purify.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\purify.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\sortable.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\js\plugins\sortable.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\nuget\build.bat" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\nuget\Package.nuspec" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\scss\fileinput-rtl.scss" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\scss\fileinput.scss" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\scss\themes\explorer-fas\theme.scss" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\scss\themes\explorer-fa\theme.scss" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\scss\themes\explorer\theme.scss" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer-fas\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer-fas\theme.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer-fa\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer-fa\theme.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\explorer\theme.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\fas\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\fas\theme.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\fa\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\fa\theme.min.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\gly\theme.js" />
+    <None Include="wwwroot\lib\bootstrap-fileinput\themes\gly\theme.min.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Views\BizContainerRelation\Index.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\ScheCycleCounting\Index.cshtml">
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+    <Content Update="Views\ScheCycleCounting\IndexDetail.cshtml">
+      <Pack>$(IncludeRazorContentInPack)</Pack>
+    </Content>
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JSONSchema="" /></VisualStudio></ProjectExtensions>
+
+</Project>

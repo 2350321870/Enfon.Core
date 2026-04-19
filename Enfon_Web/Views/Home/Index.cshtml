@@ -1,0 +1,47 @@
+﻿@{
+    Layout = "_Index";
+    ViewData["Title"] = "系统首页面";
+}
+<!--左边菜单栏-->
+@await Component.InvokeAsync("LeftMenu")
+<section class="Hui-article-box">
+    <div>
+        <div id="Hui-tabNav" class="Hui-tabNav hidden-xs">
+            <div class="Hui-tabNav-wp" id="iframehead">
+                <ul id="min_title_list" class="acrossTab cl">
+                    <li class="active">
+                        <span title="我的桌面" data-href="/Home/WelCome">我的桌面</span>
+                        <em></em>
+                    </li>
+                </ul>
+            </div>
+            <div class="Hui-tabNav-more btn-group"><a id="js-tabNav-prev" class="btn radius btn-default size-S" href="javascript:;"><i class="Hui-iconfont">&#xe6d4;</i></a><a id="js-tabNav-next" class="btn radius btn-default size-S" href="javascript:;"><i class="Hui-iconfont">&#xe6d7;</i></a></div>
+        </div>
+    </div>
+    <div id="iframe_box" class="Hui-article">
+        <div class="show_iframe">
+            <div style="display:none" class="loading"></div>
+            <iframe id="efframe" scrolling="yes" frameborder="0" src="/Home/WelCome"></iframe>
+        </div>
+    </div>
+</section>
+
+<environment include="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/js/jquery-cookie/jquery.cookie.js"></script>
+    <script src="~/Content/Common/Enfon_Common.js"></script>
+</environment>
+
+<environment exclude="Development">
+    <script src="~/Dist/angular.min.js"></script>
+</environment>
+
+<script type="text/javascript">
+</script>
+
+
+
+
+
+
+

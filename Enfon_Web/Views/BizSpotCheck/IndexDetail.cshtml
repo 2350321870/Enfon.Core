@@ -1,0 +1,170 @@
+﻿
+@{
+    ViewData["Title"] = "抽检出库详细信息";
+}
+
+<section id="page-content" style="margin-left:0px">
+    <div ng-controller="myCtrl_DataList" class="body-content animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow no-overflow ">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h5>
+                                <i class="fa fa-list-alt"></i> 物流管理--<span>抽检理货详细信息</span>
+                            </h5>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn btn-sm" onclick="javascript: history.go(-1);" data-container="body" data-toggle="tooltip" data-placement="top" data-title="返  回"><i class="fa fa-reply-all fa-2x"></i></button>
+                            <button class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="刷新" ng-click="dataRefresh()"><i class="fa fa-refresh fa-2x "></i></button>
+                            <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-down fa-2x"></i></button>
+                        </div>
+
+                        <div class="clearfix"></div>
+                    </div><!-- /.panel-heading -->
+                    <div class="panel-body bs-docs-example form-inline text-left" style="padding:0;margin:0;">
+                        <div class="panel-heading" style="width:30%;height:150px;float:left;padding-left:0;border:0.5px groove">
+                            <div class="pull-left" style="background:#575757;width:100%;color:white;font-size:14px;margin-top:0px;">
+                                <h5>
+                                    <span>倒库目标地址</span>
+                                </h5>
+                            </div>
+                            <div>
+                                <div style="margin-top:35px;padding:10px;">
+                                    <label class="radio">
+                                        <input type="radio" name="gender" value="male">按楼层
+                                    </label>
+                                    <label class="radio">
+                                        <input type="radio" name="gender" value="female" style="margin-left:20px;">按巷道
+                                    </label>
+                                </div>
+                                &nbsp;&nbsp;<span class="Search_Span">
+                                    <span id="basic-addon2">目标地址:</span>
+                                    <select id="sltIsVisible" ng-model="SearchData.Material_Type" class="form-control" style="width:140px;height:25px;">
+                                        @*<option value="">--请选择--</option>*@
+                                        @*@foreach (var item in ViewBag.MaterialTypeData as IEnumerable<Enfon.EntityDataModel.EFWMS_MATERIALTYPE>)
+                                            {
+                                                <option value="@item.TYPE_CODE">@item.TYPE_NAME</option>
+                                            }*@
+                                    </select>
+                                </span>
+
+                            </div>
+                        </div>
+                        <div class="panel-heading" style="width:30%;height:150px;float:left;padding-left:0;border:0.5px groove">
+                            <div class="pull-left" style="background:#575757;width:100%;color:white;font-size:14px;">
+                                <h5>
+                                    <span>理货目标巷道</span>
+                                </h5>
+                            </div>
+                            <div style="margin-top:60px;">
+                                &nbsp;&nbsp;<span class="Search_Span">
+                                    <span id="basic-addon2">目标巷道:</span>
+                                    <select id="sltIsVisible" ng-model="SearchData.Material_Type" class="form-control" style="width:140px;height:25px;">
+                                        @*<option value="">--请选择--</option>*@
+                                    </select>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="panel-heading" style="width:30%;height:150px;float:left;padding-left:0;border:0.5px groove">
+                            <div class="pull-left" style="background:#575757;width:100%;color:white;font-size:14px;">
+                                <h5>
+                                    <span>抽检目标通道</span>
+                                </h5>
+                            </div>
+                            <div style="margin-top:60px;">
+                                &nbsp;&nbsp;<span class="Search_Span">
+                                    <span id="basic-addon2">目标站台:</span>
+                                    <select id="sltIsVisible" ng-model="SearchData.Material_Type" class="form-control" style="width:140px;height:25px;">
+                                        @*<option value="">--请选择--</option>*@
+                                    </select>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body_Back" style="margin-top:10px;">
+                        <table class="table table-striped table-inverse border table-hover" id="Ctnr_AsnHistry">
+                            <thead>
+                                <tr>
+                                    <th>Selection</th>
+                                    <th>容器条码</th>
+                                    <th>容器类型</th>
+                                    <th>当前位置</th>
+                                    <th>创建时间</th>
+                                    <th>完成时间</th>
+                                    <th>状态</th>
+                                    <th>有无任务</th>
+                                    <th>深度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in DataLocList">
+                                    <td class="border-right"><input type="checkbox" id={{item.containeR_ID}}></td>
+                                    <td class="border-right">{{item.containeR_NO}}</td>
+                                    <td class="border-right">{{item.containeR_TYPE}}</td>
+                                    <td class="border-right">{{item.locatioN_NO}}</td>
+                                    <td class="border-right">{{item.datE_CREATE}}</td>
+                                    <td class="border-right">{{item.datE_FINISH}}</td>
+                                    <td class="border-right">{{item.status}}</td>
+                                    <td class="border-right">{{item.havejob}}</td>
+                                    <td class="border-right">{{item.sort}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<environment include="Development">
+    <script src="~/js/angular/angular.js"></script>
+    <script src="~/js/angular/angular-ui-bootstrap_0.11.2_ui-bootstrap-tpls.js"></script>
+</environment>
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/Dist/angular.min.js"></script>
+</environment>
+@section scripts{
+    <script type="text/javascript">
+        var Loading;
+        var myApp = angular.module("myApp", ['ui.bootstrap']);
+        myApp.PageNO = 1;
+        myApp.TaskStatus = "";
+
+        //时间格式化
+        myApp.filter("FormatJsonDate", function () {
+            return function (val) {
+                var result = "";
+                if (val) {
+                    result = DateFormatStr(val);
+                }
+                return result;
+            }
+        });
+
+        //主界面的定义和相关事件的实现
+        myApp.controller("myCtrl_DataList", function ($scope, $http, $log, $modal) {
+            InitOption();
+            $("select").searchableSelect();
+            var initData = function () {
+                alert("hello world!!");
+                alert(@Model);
+                $scope.DataLocList = JSON.stringify(@Model);
+            };
+
+            //刷新页面的方法
+            $scope.dataRefresh = function () {
+                //页面的加载事件
+                initData();
+            }
+
+            //页面的加载事件
+            initData();
+        });
+    </script>
+
+}

@@ -1,0 +1,298 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>小剧场选座</title>
+    <environment include="Development">
+        <link href="~/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="~/css/whview/app.css" />
+        <link rel="stylesheet" href="~/css/whview/base.css" />
+    </environment>
+
+    <environment exclude="Development">
+        <link href="~/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="~/css/whview/app.css" />
+        <link rel="stylesheet" href="~/css/whview/base.css" />
+    </environment>
+
+    <style type="text/css">
+        .locdiv {width:100%;height:40px;}
+        ul{border:1px solid #608cf5;margin-left:5px;height:100%;
+        }
+        li {
+            height:90%;
+            float:right !important;
+            margin-left:.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="box">
+            <div class="tittle">
+                <div class="t_1">
+                    <span class="sp1"></span>
+                    <p>空货位</p>
+                </div>
+                <div class="t_2">
+                    <span class="sp2"></span>
+                    <p>非空货位</p>
+                </div>
+                <div class="t_3">
+                    <span class="sp3"></span>
+                    <p>选中货位</p>
+                </div>
+                <div class="t_4">
+                    <span class="sp4"></span>
+                    <p>不可用货位</p>
+                </div>
+            </div>
+            <div class="content">
+
+            </div>
+
+            @*<div class="dcontent">
+                <span class="dspan">
+                    <strong>数据展示区域</strong>
+                </span>
+                <div class="data_content">
+                    <span class="dspan" style="margin-left:0px;">
+                        <strong>库区整体数据展示</strong>
+                    </span>
+                    <div style="border:1px solid #000000;height:300px;width:100%;margin:auto;">
+
+                    </div>
+
+                    <span class="dspan" style="margin-left:0px;">
+                        <strong>当前货道详细信息</strong>
+                    </span>
+                    <div style="border:1px solid #000000;height:500px;width:100%;margin:auto;">
+
+                    </div>
+                </div>
+             </div>*@
+
+            <div class="footer">
+                <div id="1" class="laydiv">一层</div>
+                <div id="2" class="laydiv">二层</div>
+                <div id="3" class="laydiv">三层</div>
+                <div id="4" class="laydiv">四层</div>
+            </div>
+            </div>
+        </div>
+    <environment include="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/bootstrap/dist/js/bootstrap.min.js"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/bootstrap/dist/js/bootstrap.min.js"></script>
+    </environment>
+    <script type="text/javascript">
+        var currentLay = 1;
+        //判断页面加载完成
+        window.onload = function () {
+            initview(currentLay, function() {
+                initstatus(currentLay);
+            });
+            if (document.readyState == "complete") {
+                $("body").show();
+            }
+            $("#" + currentLay).css("background", "#fe3f55");
+            $(".laydiv").click(function () {
+                var clickedLay = $(this);
+                currentLay = clickedLay.attr("id");
+                initview(currentLay, function() {
+                    $(".laydiv").css("background", "#c1a55f");
+                    clickedLay.css("background", "#fe3f55");
+                    initstatus(currentLay);
+                });
+            });
+            $("li").click(function () {
+            })
+        };
+
+        //初始化视图
+        var initview = function (currentLay, callback)
+        {
+            $(".content").empty();
+            var LocLiCode = 0;       //li编码
+            var LocLiid = "";        //liid
+            var TheoryColumCount = 0;  //理论长度
+            var RelTheoryColumCount = 0;   //实际长度
+            var RelArea = 0;     //实际区域
+            var LocLi = "";
+            $.ajax({
+                url: "/RptStockChart/GetLocBaseData",
+                type: "post",
+                dataType: "json",
+                data: { LayerCode: currentLay},
+                success: function (result) {
+                    $.each(result, function (i, val) {
+                        if (val.areaCode == 1 || val.areaCode == 2) {
+                            RelArea = val.areaCode;
+                        }
+                        if (val.areaCode == 3) {
+                            RelArea = 4;
+                        }
+                        if (val.areaCode == 1 || val.areaCode == 3) {
+                            TheoryColumCount = 3;
+                            RelTheoryColumCount = 0;
+                        }
+                        else {
+                            TheoryColumCount = result[i].rowCount;
+                            if (currentLay == 1 || currentLay == undefined) {
+                                if (i == 30 || i == 48) {
+                                    RelTheoryColumCount = 5;
+                                }
+                                else {
+                                    RelTheoryColumCount = result[i].relCount;
+                                }
+                            }
+                            else {
+                                if (i == 31 || i == 49) {
+                                    RelTheoryColumCount = 5;
+                                }
+                                else {
+                                    RelTheoryColumCount = result[i].relCount;
+                                }
+                            }
+                           
+                        }
+                        if (i == 0) {
+                            LocLi = "<div class='Area" + val.areaCode + "' style='text-align:center;float:left;margin-left:5px;width:" + (val.rowCount + val.relCount)/16*95+"%;'>"
+                            LocLi += "<div class='locdiv'>";
+                            if (result[i].rowCount) {
+                                LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;'>";
+                                if (val.rowCode < 10) {
+                                    val.rowCode = "0" + val.rowCode;
+                                }
+                                for (var j = 1; j < result[i].rowCount + 1; j++) {
+                                    LocLiCode = j;
+                                    LocLiid = ""+RelArea + ""+val.rowCode + "0"+LocLiCode;
+                                    LocLi += "<li id='" + LocLiid + "' style='width:" + 1 / TheoryColumCount * 94 + "%;' onclick=''></li>";
+                                }
+                                LocLi += "</ul>";
+                            } 
+                            if (result[i].RelCount > 0) {
+                                LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                for (var j = 1; j < result[i].relCount + 1; j++) {
+                                    LocLi += "<li style='width: " + 1 / RelTheoryColumCount * 94+"%;' onclick=''></li>";
+                                }
+                                LocLi += "</ul>";
+                            }
+                            LocLi += "</div>";
+                        }
+                        else if (result[i].areaCode == result[i - 1].areaCode) {
+                            LocLi += "<div class='locdiv'>";
+                            if (val.rowCode < 10) {
+                                val.rowCode = "0" + val.rowCode;
+                            }
+                            if (result[i].rowCount) {
+                                LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                for (var j = 1; j < result[i].rowCount + 1; j++) {
+                                    if (val.areaCode == "1") {
+                                        LocLiCode = j;
+                                    }
+                                    else {
+                                        LocLiCode = result[i].rowCount - j + 1;
+                                    }
+                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
+                                    LocLi += "<li id='" + LocLiid +"'  style='width:" + 1 / TheoryColumCount * 94 + "%' onclick=''></li>";
+                                }
+                                LocLi += "</ul>";
+                            }
+                            if (result[i].relCount > 0) {
+                                LocLi += "<ul class='rightul' style='width:" + RelTheoryColumCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                for (var j = 1; j < result[i].relCount + 1; j++) {
+                                    LocLiCode = j;
+                                    LocLiid = "3" + val.rowCode + "0" + LocLiCode;
+                                    LocLi += "<li id='" + LocLiid+"' style = 'width:" + 1 / RelTheoryColumCount * 94 +"%; onclick = ''></li>";
+                                }
+                                LocLi += "</ul>";
+                            }
+                            LocLi += "</div>";
+                            if (i == result.length-1) {
+                                LocLi += "</div>";
+                                $(".content").append(LocLi);
+                            }
+                        }
+                        else {
+                            LocLi += "</div>";
+                            $(".content").append(LocLi);
+                            LocLi = "<div class='Area" + val.areaCode + "' style='text-align:center;float:left;margin-left:5px;width:" + (val.rowCount + val.relCount) / 16 * 95 + "%;'>"
+                            if (val.areaCode == 2 && val.rowCode == 2) {
+                                LocLi += "<div class='locdiv'></div>";
+                            }
+                            LocLi += "<div class='locdiv'>";
+                            if (val.rowCode < 10) {
+                                val.rowCode = "0" + val.rowCode;
+                            }
+                            if (result[i].rowCount) {
+                                LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount)*98 + "%;margin-left:0px;overflow:hidden;' > ";
+                               
+                                for (var j = 1; j < result[i].rowCount + 1; j++) {
+                                    if (val.areaCode == "1") {
+                                        LocLiCode = j;
+                                    }
+                                    else {
+                                        LocLiCode = result[i].rowCount - j + 1;
+                                    }
+                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
+                                    LocLi += "<li  id='" + LocLiid +"' style='width:" + 1 / TheoryColumCount * 94 + "%' onclick=''></li>";
+                                }
+                                LocLi += "</ul>";
+                            }
+                            if (result[i].relCount > 0) {
+                                LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                              
+                                for (var j = 1; j < result[i].relCount + 1; j++) {
+                                    LocLiCode = j;
+                                    if (val.areaCode == 2) {
+                                        RelArea = 3;
+                                    }
+                                    else {
+                                        RelArea = 4;
+                                    }
+                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
+                                    LocLi += "<li id='" + LocLiid +"' style='width:" + 1 / RelTheoryColumCount * 94 + "%; onclick = ''></li>";
+                                }
+                                LocLi += "</ul>";
+                            }
+                            LocLi += "</div>";
+                        }
+                    })
+                    if (callback) {
+                        callback();
+                    }
+                }
+            });
+
+        }
+
+        var initstatus = function (layid) {
+            $.ajax({
+                url: "/RptStockChart/GetLocStatus",
+                type: "post",
+                dataType: "json",
+                data: { Id: layid },
+                success: function (result) {
+                    $("li").css("background", "#f5f5f5");
+                    $.each(result, function (i, val) {  
+                        var element = document.getElementById(val.staId);
+                        if (element) {
+                            element.style.background = "#4F81BD";
+                        }
+                    })
+                }
+            })
+        }
+
+
+    </script>
+</body>
+</html>

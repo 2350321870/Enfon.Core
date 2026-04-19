@@ -1,0 +1,59 @@
+﻿@model Enfon_Web.Models.LeftMenuViewModels
+<!--左边菜单栏-->
+<aside class="Hui-aside">
+    <div class="menu_dropdown bk_2">
+        @foreach (var item in Model.ModuleDataList)
+        {
+            <dl id="menu-@item.Func_Id">
+                <dt ><i class="Hui-iconfont">&#xe70f;</i> @item.MenuName<i class="@item.MenuIcon">&#xe6d5;</i></dt>
+                <dd>
+                    <ul class="menu_ul">
+                        @foreach (var subItem in item.MeunDataList)
+                        {
+                        <li>
+                            @if (subItem.LinkUrl.Contains("Sys"))
+                            {
+                                <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe70c;</i>&nbsp;@subItem.MenuName</a>
+                            }
+                            @if (subItem.LinkUrl.Contains("Base"))
+                            {
+                                <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe6c6;</i>&nbsp;@subItem.MenuName</a>
+                            }
+                            @if (subItem.LinkUrl.Contains("Biz"))
+                            {
+                                <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe669;</i>&nbsp;@subItem.MenuName</a>
+                            }
+                            @if (subItem.LinkUrl.Contains("Rpt"))
+                            {
+                                <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe61a;</i>&nbsp;@subItem.MenuName</a>
+                            }
+                            @if (subItem.LinkUrl.Contains("Sche"))
+                            {
+                                @if (subItem.LinkUrl.Contains("ScheScaveng"))
+                                {
+                                    <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe682;</i>&nbsp;@subItem.MenuName</a>
+                                }
+                                else{
+                                    <a data-href="@subItem.LinkUrl" data-title="@subItem.MenuName" href="javascript:void(0)"><i class="Hui-iconfont">&#xe61d;</i>&nbsp;@subItem.MenuName</a>
+                                }
+                            }
+                        </li>
+                        }
+                    </ul>
+                </dd>
+            </dl>
+        }
+    </div>
+</aside>
+<div class="dislpayArrow hidden-xs"><a class="pngfix" href="javascript:void(0);" onClick="displaynavbar(this)"></a></div>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script type="text/javascript">
+    $(function () {
+        $(".menu_ul li").click(function () {
+            var currenturl = "";
+            $(".menu_ul li").css("background", "#EEEEEE").css("border-radius","5px 5px 5px 5px");
+            $(this).css("background", "#FFFFFF");
+            var temp = $("#min_title_list li").length;
+        })
+    })
+</script>

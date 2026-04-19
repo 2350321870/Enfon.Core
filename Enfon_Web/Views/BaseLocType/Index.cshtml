@@ -1,0 +1,332 @@
+﻿@{
+    ViewData["Title"] = "位置分类管理";
+}
+@section Head{
+    <link href="~/Treeview/jquery.treeview.css" rel="stylesheet" />
+}
+
+<!--中间要内容栏-->
+<section id="page-content" style="margin:10px;height:120%;">
+    <!-- Start page header -->
+    <div class="header-content">
+        <h3><i class="fa fa-list-alt"></i> 基础管理 <span>--位置分类</span></h3>
+        <div class="breadcrumb-wrapper hidden-xs">
+            @*<span class="label">当前位置:</span>
+            <ol class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="index.html">首页</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <a href="#">基础管理</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <a href="#">位置分类</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+            </ol>*@
+        </div><!-- /.breadcrumb-wrapper -->
+    </div><!-- /.header-content -->
+    <!--/ End page header -->
+    <div class="body-content animated fadeIn">
+        <div class="row col-md-3 col-sm-3 panel rounded shadow " style="height:980px;">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h3 class="panel-title">位置分类结构</h3>
+                </div>
+                <div class="pull-right">
+                    <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-up fa-2x"></i></button>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="panel-body">
+                <ul id="tree" class="filetree"></ul>
+            </div>
+        </div>
+        <div class="row col-md-9 col-sm-9 panel rounded shadow " style=" margin-left:20px;height:980px;">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h3 class="panel-title">选中位置分类信息列表</h3>
+                </div>
+                <div class="pull-right">
+                    <button class="Query btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="刷新" ng-click="searchEvent()"><i class="fa fa-refresh fa-2x "></i></button>
+                </div>
+                <div class="clearfix"></div>
+                <span id="jsonStr"></span>
+            </div>
+            <div class="panel-blog">
+                <table id="LocTypeDataList" class="table table-striped table-inverse border ">
+                    <thead>
+                        <tr>
+                            <th>分类代码</th>
+                            <th>分类名称</th>
+                            <th>位置类别</th>
+                            <th>父分类</th>
+                            <th>使用状态</th>
+                            <th>排序号</th>
+                            <th>修改人</th>
+                            <th>修改时间</th>
+                            <th>仓库号</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+            <div class="panel-footer">
+                <div id="PageInfo"> </div>
+                <div id="Pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <!--添加/修改联系人对话框-->
+    <div class="modal fade bs-example-modal-lg" id="LocTypeEdit">
+        <div class="modal-dialog " style="width:600px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">编辑位置分类信息</h4>
+                </div>
+                <div class="modal-body form-horizontal">
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-3 col-sm-3 control-label">分类代码</label>
+                        <div class="col-sm-7">
+                            <input id="type_Code" type="text" class="form-control" placeholder="分类代码">
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-3 col-sm-3 control-label">分类名称</label>
+                        <div class="col-sm-7">
+                            <input id="type_Name" type="text" class="form-control" placeholder="分类名称">
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-3 col-sm-3 control-label">位置类别</label>
+                        <div class="col-sm-7">
+                            <select id="sltType_LocType" class="form-control">
+                                @foreach (var item in ViewBag.LocationType as IEnumerable<Enfon.EntityDataModel.SYS_PARAMS>)
+                                {
+                                    <option value="@item.PARAM_CODE">@item.PARAM_NAME</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-3 col-sm-3 control-label">使用状态</label>
+                        <div class="col-sm-7">
+                            <select id="sltType_Status" class="form-control">
+                                @foreach (var item in ViewBag.LocState as IEnumerable<Enfon.EntityDataModel.SYS_PARAMS>)
+                                {
+                                    <option value="@item.PARAM_CODE">@item.PARAM_NAME</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-3 col-sm-3 control-label">排序号</label>
+                        <div class="col-sm-7">
+                            <input id="type_Sort" type="text" class="form-control" placeholder="排序号">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-default" data-dismiss="modal">关闭</a>
+                    <a href="#" class="btn btn-primary" onclick="EditLocTypeData()">保存</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+</environment>
+
+@section scripts{
+    <script type="text/javascript">
+        var PageNO = 1;
+        var Loading;
+        var LocTypeIds;
+        var EditIndex;
+
+        var IsPostting = false;
+
+        //本地保存的对象数据
+        var LocalData = new Array();
+        $(function () {
+            InitTreeData();
+            InitOption();
+            $(".footer-content").hide();
+        });
+
+        function InitTreeData() {
+            $.ajax({
+                url: "/BaseLocType/GetLocTypeTreeData/",
+                type: "Post",
+                beforeSend: function () {
+                    Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                },
+                success: function (result) {
+                    $("#tree").empty();
+                    $("#tree").append(result);
+                    $("#tree").treeview({
+                        collapsed: true,
+                        //persist: "cookie",
+                        unique: true
+                    });
+                },
+                complete: function () {
+                    layer.close(Loading);
+                },
+                error: function () { }
+            });
+        }
+
+        function MenuInfo(locTypeId) {
+            var locTypeIds = new Array();
+            locTypeIds.push(locTypeId);
+            GetTreeChildData(locTypeIds, locTypeId);
+            LocTypeIds = locTypeIds;
+            initData();
+        }
+
+        function GetTreeChildData(locTypeIds, locTypeId) {
+            var childList = $("[name='locationType_" + locTypeId + "']");
+            if (childList && childList.length > 0) {
+                $.each(childList, function (index, item) {
+                    locTypeIds.push($(item).val());
+                    GetTreeChildData(locTypeIds, $(item).val());
+                });
+            } else { return; }
+        }
+
+        function initData() {
+            var data = {
+                "Page": PageNO,
+                "Id": LocTypeIds
+            }
+            $.ajax({
+                url: "/BaseLocType/Query",
+                type: "Post",
+                data: data,
+                beforeSend: function () { Loading = layer.msg('加载中', { icon: 16, shade: 0.5 }); },
+                success: function (result) {
+                    LocalData = [];//清空存储的数据
+                    //$("#jsonStr").text(JSON.stringify(result.pageSetting));
+                    $("#LocTypeDataList tr:gt(0)").remove(); //移除Id为Result的表格里的行，从第二行开始（这里根据页面布局不同页变）
+                    var appendHtml = "<tbody>";
+                    $.each(result.list, function (index, item) {
+                        LocalData.push(item.locType);
+                        appendHtml += "<tr>";
+                        appendHtml += "<td class='border-right'><a href='#' onclick=\"EditLocationType(" + item.locType.typE_ID + ")\">" + item.locType.typE_CODE + "</a></td>";
+                        appendHtml += "<td class='border-right'>" + item.locType.typE_NAME + "</td>";
+                        appendHtml += "<td class='border-right'>" + item.locTypeName + "</td>";
+                        appendHtml += "<td class='border-right'>" + item.parentName + "</td>";
+                        appendHtml += "<td class='border-right'>" + item.locTypeStatus + "</td>";
+                        appendHtml += "<td class='border-right'>" + item.locType.sort + "</td>";
+                        appendHtml += "<td class='border-right'></td>";//item.locType.changeD_NAME
+                        appendHtml += "<td class='border-right'></td>";//item.locType.datE_CHANGED
+                        appendHtml += "<td class='border-right'>" + item.locType.warehousE_ID + "</td>";
+                        appendHtml += "</tbody>";
+                    })
+                    appendHtml += "</tbody>";
+                    $("#LocTypeDataList").append(appendHtml); //将返回的数据追加到表格
+
+                    var PageSet = result.pageSetting;
+
+                    $("#PageInfo").html("当前第" + PageSet.pageNo + "页，每页" + PageSet.pageSize + "条记录，总有" + PageSet.totalPage + "页，总有" + PageSet.totalRowsCount + "条记录");
+                    $("#Pagination").pagination(PageSet.totalRowsCount, {
+                        callback: PageCallback,  //PageCallback() 为翻页调用次函数。
+                        prev_text: "« 上一页",
+                        next_text: "下一页 »",
+                        items_per_page: PageSet.pageSize,
+                        num_edge_entries: 2,         //两侧首尾分页条目数
+                        num_display_entries: 6,      //连续分页主体部分分页条目数
+                        current_page: PageSet.pageNo - 1 //当前页索引
+                    });
+                },
+                complete: function () { layer.close(Loading); },
+                error: function () { }
+            });
+        }
+
+        function PageCallback(index, obj) {
+            PageNO = index + 1;
+            initData();
+        }
+
+        function EditLocationType(locTypeId) {
+            var index = 0;
+            $.each(LocalData, function (i, item) {
+                if (item.typE_ID == locTypeId) {
+                    EditIndex = index = i;
+                    return;
+                }
+            })
+            $("#type_Code").val(LocalData[index].typE_CODE);
+            $("#type_Name").val(LocalData[index].typE_NAME);
+            $("#type_Sort").val(LocalData[index].sort);
+
+            $("#sltType_LocType").val(LocalData[index].locatioN_TYPE);
+            $("#sltType_Status").val(LocalData[index].usE_STATUS);
+            $("#LocTypeEdit").modal('show');
+        }
+
+        function EditLocTypeData() {
+            if (!IsPostting) {
+                IsPostting = true; var reg = /^[0-9]+[0-9]*]*$/;
+                if (!$("#type_Code").val()) {
+                    layer.tips('位置分类：分类代码,不能为空！', '#type_Code', { tips: [1, 'black'] });
+                    IsPostting = false; return;
+                }
+                if (!$("#type_Name").val()) {
+                    layer.tips('位置分类：分类名称,不能为空！', '#type_Name', { tips: [1, 'black'] });
+                    IsPostting = false; return;
+                }
+                if (!reg.test($("#type_Sort").val())) {
+                    layer.tips('位置分类：排序号,不是数字！', '#type_Sort', { tips: [1, 'black'] });
+                    IsPostting = false; return;
+                }
+                var postData = LocalData[EditIndex];
+
+                postData.typE_CODE = $("#type_Code").val();
+                postData.typE_NAME = $("#type_Name").val();
+                postData.sort = $("#type_Sort").val();
+                postData.locatioN_TYPE = $("#sltType_LocType").val();
+                postData.usE_STATUS = $("#sltType_Status").val();
+
+                var data = {
+                    "JsonModel1": JSON.stringify(postData)
+                }
+
+                layer.confirm("对位置分类信息进行保存，确定保存？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $.ajax({
+                        url: "/BaseLocType/Edit",
+                        type: "Post",
+                        data: data,
+                        beforeSend: function () {
+                            Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                        },
+                        success: function (result) {
+                            if (result.isSuccess) {
+                                $("#LocTypeEdit").modal('hide');
+                                initData();
+                                layer.msg("对位置分类信息进行保存成功！", { icon: 1 });
+                            }
+                            else {
+                                layer.msg("对位置分类信息进行保存失败！", { icon: 3 });
+                            }
+                        },
+                        complete: function () {
+                            layer.close(Loading);
+                        },
+                        error: function () { }
+                    });
+                }, function () { layer.closeAll(); });
+            }
+        }
+    </script>
+}
+
+

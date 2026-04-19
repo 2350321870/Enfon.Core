@@ -1,0 +1,176 @@
+﻿@model Enfon_Web.Models.SysRoleViewModel
+@{
+    ViewData["Title"] = "角色权限管理";
+}
+<!--中间要内容栏-->
+<section id="page-content" style="height:120%;margin-left:0px">
+    <!-- Start body content -->
+    <div class="body-content animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h4>
+                                <span class="page-title">角色编辑</span>
+                            </h4>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn btn-sm" onclick="javascript: history.go(-1);" data-container="body" data-toggle="tooltip" data-placement="top" data-title="返  回"><i class="fa fa-reply-all fa-2x"></i></button>
+                            <button class="btn btn-sm" onclick="javascript: window.location.reload();" data-container="body" data-toggle="tooltip" data-placement="top" data-title="刷 新"><i class="fa fa-refresh fa-2x"></i></button>
+                            <button class="btn btn-sm" type="button" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-up fa-2x"></i></button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div><!-- /.panel-heading -->
+                    <div class="panel-body ">
+                        <div class="row">
+                            @Html.HiddenFor(m => m.sysRole.ROLE_ID)
+                            <label for="name" class="col-sm-1  control-label">角色名称:</label>
+                            <div class="col-md-2 ">
+                                <input type="text" disabled="" class="form-control input-sm" placeholder="角色名称" value="@Model.sysRole.NAME" />
+                            </div>
+
+                            <label for="name" class="col-sm-1  control-label">角色代码:</label>
+                            <div class="col-md-2 ">
+                                <input type="text" disabled="" class="form-control input-sm" placeholder="角色名称" value="@Model.sysRole.ROLE_NO" />
+                            </div>
+                        </div>
+                    </div><!-- /.panel-body -->
+                </div>
+            </div>
+        </div>
+        <div class="row" ng-repeat="item in ModuleDataList">
+            @foreach (var item in Model.ModuleDataList)
+            {
+                <div class="col-sm-12">
+                    <!-- Start comment form -->
+                    <div class="panel rounded shadow ">
+                        <div class="panel-heading">
+                            <div class="pull-left">
+                                <h4>
+                                    <span>@item.MenuName</span>
+                                </h4>
+                            </div>
+                            <div class="pull-right">
+                                <button class="btn btn-lg" type="button" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-up"></i></button>
+                                <button class="Finish btn btn-lg" type="button" onclick="SaveRoleAssignSet('@item.Func_Id')" data-container="body" data-toggle="tooltip" data-placement="top" data-title="保  存"><i class="fa fa-check-square"></i></button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div><!-- /.panel-heading -->
+                        <div class="panel-body display-hide">
+                            @foreach (var subMenu in item.MeunDataList)
+                            {
+                                <dl class="permission-list">
+                                    <dd>
+                                        <dl class="cl permission-list2">
+                                            <dt>
+                                                <label class="" style="font-size:15px;">
+                                                    <input type="checkbox" data-tag="@item.Func_Id" id="cbxMenu_@subMenu.Func_Id" onchange="AllCheckOrEsc('cbxMenu_@subMenu.Func_Id')" value="@subMenu.Func_Id" name="cbxSubMenu_@item.Func_Id">
+                                                    @subMenu.MenuName
+                                                </label>
+                                            </dt>
+                                            <dd>
+                                                @foreach (var option in subMenu.OptionFuns)
+                                                {
+                                                    <label class="" style="font-size:15px;">
+                                                        @if (option.IsChecked)
+                                                        {
+                                                            <input type="checkbox" checked="checked" value="@option.OptionNum" name="cbxOption_@subMenu.Func_Id">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" class="ckbox ckbox-info" value="@option.OptionNum" name="cbxOption_@subMenu.Func_Id">
+                                                        }
+                                                        @option.OptionName
+                                                    </label>
+                                                }
+                                            </dd>
+                                        </dl>
+                                    </dd>
+                                </dl>
+                            }
+                        </div><!-- /.panel-body -->
+                    </div>
+                    <!-- /.panel -->
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
+
+
+@section scripts{
+
+    <script type="text/javascript">
+
+        var IsPostting = false;
+
+        $(function(){
+            InitOption();
+        })
+
+        function AllCheckOrEsc(obj)
+        {
+            var isChecked = $("#"+obj).is(":checked");
+            var Name = "cbxOption_" + $("#" + obj).val();
+            $("input[name='" + Name + "']").prop("checked", isChecked);
+        }
+
+        function SaveRoleAssignSet(tag)
+        {
+            if (!IsPostting) {
+
+                IsPostting = true;
+                var postData = {};
+                postData.Role_Id = '@Model.sysRole.ROLE_ID';
+                postData.DataList = new Array();
+
+                $.each($("[name='cbxSubMenu_" + tag + "']"), function (index, item) {
+                    var postItem = {
+                        Role_Id: '@Model.sysRole.ROLE_ID',
+                        func_Id: $(item).val(),
+                        sys_Name: "WMS",
+                        operations: "",
+                        OperationCount: 0
+                    }
+                    var subFuncId = $(item).val();
+                    $.each($("[name='cbxOption_" + $(item).val() + "']"), function (index2, option) {
+                        if ($(option).is(":checked")) {
+                            postItem.OperationCount = postItem.OperationCount + Number($(option).val());
+                        }
+                    })
+                    postData.DataList.push(postItem);
+                 });
+
+                var data = {
+                    "JsonModel1": JSON.stringify(postData)
+                }
+
+                $.ajax({
+                    url: "/SysRole/Finish",
+                    type: "Post",
+                    data: data,
+                    beforeSend: function () {
+                        Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                    },
+                    success: function (info)
+                    {
+                        if (info.isSuccess)
+                        {
+                            layer.msg('成功,系统角色权限设置成功！', { icon: 1 });
+                        }
+                        else {
+                            layer.msg('出错,系统角色权限设置失败！', { icon: 1 });
+                        }
+                        IsPostting = false;
+                    },
+                    complete: function () { layer.close(Loading);IsPostting = false; },
+                    error: function () { layer.msg('出错,系统角色权限设置失败！', { icon: 1 }); IsPostting = false; }
+                 });
+            }
+        }
+    </script>
+}
+
+

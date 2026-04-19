@@ -1,0 +1,333 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj": {}
+  },
+  "projects": {
+    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "projectName": "Enfon.Common",
+        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
+        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[2.1.0, )"
+            },
+            "Microsoft.Extensions.Options": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            },
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[11.0.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
+        "projectName": "Enfon.EntityDataModel",
+        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
+        "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
+        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.All": {
+              "target": "Package",
+              "version": "[2.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            },
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            },
+            "Pomelo.EntityFrameworkCore.MySql": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj",
+        "projectName": "Enfon.Wms.Bussiness.Helper",
+        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj",
+        "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
+        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
+              },
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj"
+              },
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
+        "projectName": "Enfon.Wms.General.SysHelper",
+        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
+        "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
+        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp2.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp2.0": {
+            "targetAlias": "netcoreapp2.0",
+            "projectReferences": {
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
+              },
+              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
+                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "netcoreapp2.0": {
+          "targetAlias": "netcoreapp2.0",
+          "dependencies": {
+            "DotNetCore.NPOI": {
+              "target": "Package",
+              "version": "[1.2.1, )"
+            },
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            },
+            "Microsoft.NETCore.App": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.0.0, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\6.0.101\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

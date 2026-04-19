@@ -1,0 +1,908 @@
+﻿@model Enfon.EntityDataModel.EFWMS_TRANS
+@{
+    ViewData["Title"] = "出库单管理详细信息界面";
+}
+
+<section id="page-content" style="margin-left:0px;">
+
+    <!--出库单编辑主界面-->
+    <div class="body-content animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow no-overflow">
+                    @*header*@
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h5>
+                                <i class="fa fa-list-alt"></i> 物流管理--<span>出库货单维护</span>
+                            </h5>
+                        </div>
+
+                        <div class="pull-right">
+                            <button class="btn btn-sm" onclick="GoBack()" data-container="body" data-toggle="tooltip" data-placement="top" data-title="返  回"><i class="fa fa-reply-all fa-2x"></i></button>
+                            <button class="SltProduct btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="物料选取" onclick="SltProduct()"><i class="fa fa-outdent fa-2x"></i></button>
+                            <button class="Save btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="保存" onclick="SaveOutData()"><i class="fa fa-save fa-2x"></i></button>
+                            <button class="Affirm btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="确认" onclick="UpdateTransState('Affirm')"><i class="fa fa-check-square fa-2x"></i></button>
+                            <button class="Finish btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="完成" onclick="UpdateTransState('Over')"><i class="fa fa-check-square fa-2x"></i></button>
+                            <button class="Cancel btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="取消" onclick="UpdateTransState('Cancel')"><i class="fa fa-window-close fa-2x"></i></button>
+                            <button class="Delete btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="删除" onclick="DeleteTransData()"><i class="fa fa-minus-square fa-2x"></i></button>
+                            <button class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="刷新" onclick="DataRefresh('')"><i class="fa fa-refresh fa-2x"></i></button>
+                            <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top" data-title="收缩"><i class="fa fa-angle-down fa-2x"></i></button>
+                        </div>
+                        <div class="clearfix"></div>
+
+                    </div>
+
+                    @*body*@
+                    <div class="panel-body  form-horizontal">
+                        @*定义编辑容器信息的表单*@
+                        <form id="EditForm">
+                            @Html.TextBoxFor(m => m.TRANS_ID, new { @class = "form-control", @type = "hidden" })
+                            <div class="form-group has-success has-feedback input-group-sm">
+                                <label for="name" class="col-md-1 col-sm-1 control-label">出库单号</label>
+                                <div class="col-md-3 col-sm-3 ">
+                                    @Html.TextBoxFor(m => m.TRANS_NO, new { @class = "form-control", @placeholder = "出库单号" })
+                                </div>
+
+                                <label for="name" class="col-md-1 col-sm-1 control-label">业务类型<strong style="color:red;">*</strong></label>
+                                <div class="col-md-3 col-sm-3 ">
+                                    @Html.DropDownListFor(m => m.BUSSINESS_ID, (SelectList)ViewData["BussinessList"], new { @class = "form-control", @placeholder = "业务类型" })
+                                </div>
+
+                                <label for="name" class="col-md-1 col-sm-1 control-label">出库口<strong style="color:red;">*</strong></label>
+                                <div class="col-md-3 col-sm-3 ">
+                                    @Html.DropDownListFor(m => m.CHANNEL_NO,(SelectList)ViewData["StationList"], new { @class = "form-control",@placeholder = "出库口" })
+                                </div>
+                            </div>
+
+                            <div class="form-group has-success has-feedback input-group-sm">
+
+                                <label for="name" class="col-md-1 col-sm-1 control-label">客户资料</label>
+                                <div class="col-md-3 col-sm-3">
+                                    @Html.TextBoxFor(m => m.CLIENT_ID, new { @class = "form-control", @placeholder = "客户资料" })
+                                </div>
+
+                                <label for="name" class="col-md-1 col-sm-1 control-label">序号</label>
+                                <div class="col-md-3 col-sm-3">
+                                    @Html.TextBoxFor(m => m.SORT, new { @class = "form-control", @placeholder = "SORT" })
+                                </div>
+
+
+                                <label id="lab_extend" for="name" class="col-md-1 col-sm-1 control-label">LPN</label>
+                                <div id="div_extend" class="col-md-3 col-sm-3">
+                                    @Html.TextBoxFor(m => m.EXTEND1, new { @class = "form-control", @placeholder = "LPN" })
+                                </div>
+
+                                @*<label id="lpnlab" for="name" class="col-md-1 col-sm-1 control-label">LPN</label>
+                                  <div id="lpndiv" class="col-md-3 col-sm-3" >
+                                      <select id="relatE_NO"  class="form-control">
+                                          <option value=""></option>
+                                          @foreach (var item in ViewBag.RFList as IEnumerable<Enfon.EntityDataModel.EFWMS_CONTAINER>)
+                                          {
+                                              <option value="@item.RELATE_NO">@item.RELATE_NO</option>
+                                          }
+                                      </select>
+                                  </div>*@
+
+                            </div>
+
+                            <div class="form-group has-success has-feedback input-group-sm">
+
+                                <label for="name" class="col-md-1 col-sm-1 control-label">备注</label>
+                                <div class="col-md-7 col-sm-7">
+                                    @Html.TextBoxFor(m => m.REMARK, new { @class = "form-control", @placeholder = "备注" })
+                                </div>
+
+                                <label id="stalab" for="name" class="col-md-1 col-sm-1 control-label" style="margin-left:4px;">工单状态</label>
+                                <div class="col-md-2 col-sm-2">
+                                    @if (Model == null)
+                                    {
+                                        <label id="STATUS" style="margin-top:5px;color:red;">New</label>
+                                    }
+                                    else
+                                    {
+                                        <label id="STATUS" style="margin-top:5px;color:red;">@Model.STATUS</label>
+                                    }
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="pull-left" style="margin-left:8px;">
+                            <h5>
+                                <span>容器详细信息维护</span>
+                            </h5>
+                        </div>
+
+                        @*显示容器详细信息的table*@
+                        <table class="table table-striped table-inverse border table-hover" id="Trans_ProductList">
+                            <thead>
+                                <tr>
+                                    <th>物料编码</th>
+                                    <th>物料名称</th>
+                                    <th>规格</th>
+                                    <th>计划数量</th>
+                                    <th>锁定数量</th>
+                                    <th>实际数量</th>
+                                    <th class="text-center">操作</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    @*footer*@
+                    @*<div class="panel-footer" style="margin-top:50px">
+                            <a href="#" class="btn btn-default" onclick="javascript: history.go(-1);">关闭</a>
+                            <a href="#" class="btn btn-primary" onclick="SaveCtnrData()">保存</a>
+                            <a href="#" class="btn btn-primary" onclick="DeleteContainer()">删除</a>
+                    </div>*@
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--添加/出库的物料选选择框-->
+    <div class="modal fade bs-example-modal" id="ProductList">
+        <div class="modal-dialog" style="width:75%">
+            <div class="modal-content">
+                <div class="modal-header">
+
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">库存物料列表</h4>
+                </div>
+                <div class="panel-body bs-docs-example form-inline text-right" style="padding-bottom:1px">
+                    &nbsp;&nbsp;<span class="Search_Span">
+                        <span id="basic-addon3">物料编码</span>
+                        <input id="Product_MaterialCode" type="text" style="width:120px" class="form-control" placeholder="物料编码" />
+                    </span>
+                    @*&nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon3">物料名称</span>
+                            <input id="Product_MaterialName" type="text" style="width:120px" class="form-control" placeholder="物料名称" />
+                        </span>
+                        &nbsp;&nbsp;<span class="Search_Span">
+                            <span id="basic-addon3">出库批次</span>
+                            <input id="Product_Batch" type="text" style="width:120px" class="form-control" placeholder="出库批次" />
+                        </span>*@
+                    &nbsp;&nbsp;<span class="Search_Span"><input onclick="productList_btnSearch()" type="button" class="btn btn-primary" value="查    询" /></span>
+                </div>
+                <div class="modal-body form-horizontal">
+                    <table id="productData_List" class="table table-striped table-inverse border">
+                        <thead>
+                            <tr>
+                                <th>物料Id</th>
+                                <th>物料编码</th>
+                                <th>物料名称</th>
+                                <th>规格</th>
+                                <th>库存数量</th>
+                                <th>出库数量</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <div class="panel-footer">
+                    <div id="ProductList_PageInfo"> </div>
+                    <div id="ProductList_Pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--修改出库物料的数量对话框-->
+    <div class="modal fade bs-example-modal-sm" id="EditMaterialCount">
+        <div class="modal-dialog modal-sm" style="width:800px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">出库物料数量</h4>
+                </div>
+                <div class="modal-body form-horizontal" style="padding-bottom:1px;margin-left:-10px;margin-right:20px;">
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-2 col-sm-2 control-label">物料编码</label>
+                        <div class="col-md-4 col-sm-4 ">
+                            <input type="text" id="EditMaterial_Code" disabled="disabled" class="form-control">
+                        </div>
+                        <label for="name" class="col-md-2 col-sm-2 control-label">物料名称</label>
+                        <div class="col-md-4 col-sm-4 ">
+                            <input type="text" id="EditMaterial_Name" disabled="disabled" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-2 col-sm-2 control-label">规格</label>
+                        <div class="col-md-4 col-sm-4 ">
+                            <input type="text" id="EditMaterial_sp" disabled="disabled" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group has-success has-feedback input-group-sm">
+                        <label for="name" class="col-md-2 col-sm-2 control-label">出库(件)</label>
+                        <div class="col-md-4 col-sm-4 ">
+                            <input type="text" id="EditMaterial_C" data-bind="value:tranS_NO" class="form-control" placeholder="出库(件)">
+                        </div>
+                        <label for="name" class="col-md-2 col-sm-2 control-label">重量(kg)</label>
+                        <div class="col-md-4 col-sm-4 ">
+                            <input type="text" id="EditMaterial_Q" disabled="disabled" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="btn btn-default" data-dismiss="modal">关闭</a>
+                    <a href="#" onclick="EditDetailCount()" class="btn btn-primary">确定</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<environment include="Development">
+</environment>
+
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+</environment>
+
+
+@section scripts{
+    <script type="text/javascript">
+        var Loading;
+        var ViewModel = {};
+        var TransDetailData = new Array();
+        var ProductData = {};
+        var EditTransDetail;
+        var IsPostting = false;
+
+        $(function () {
+            //SetSearchInitDate();
+            Layload();
+            InitOption();
+            $("#relatE_NO").searchableSelect();
+            if ($("#TRANS_NO").val() == "") {
+                 $("#BUSSINESS_ID option[value='InventoryOut']").prop("selected", true);
+            }
+            $("#EXTEND1").change(function () {
+                var lpn = $(this).val();
+                if (lpn == "") {
+                    TransDetailData = [];
+                    UpdateTransDetailData();
+                }
+                else {
+                     $.ajax({
+                        url: "/BizTransOut/GetLpnMatData/",
+                        type: "Post",
+                        data: { "lpn": $(this).val() },
+                         success: function (result) {
+                             if(result == "")
+                             {
+                                 layer.msg('未检索到此LPN的相关托盘信息！', { icon: 1 });
+                                 return;
+                             };
+                            TransDetailData = result;
+                            UpdateTransDetailData();
+                            $(".SltProduct").hide();
+                        },
+                        error: function () { }
+                    });
+                };
+            })
+        });
+
+
+        //数据加载(加载主容器主表编辑界面信息、加载容器详细列表信息)
+        var Layload = function () {
+            CtnrDetailData = {};
+            var TransStatus = "";
+            
+            if ($("#TRANS_ID").val()) {
+                var TransStatus = $("#STATUS").html();
+            }
+            else {
+                $("#STATUS").hide();
+                $("#stalab").hide();
+                //$("#CHANNEL_NO").val("112");
+            }
+
+
+            var data = {
+                Id: $("#TRANS_ID").val() ? $("#TRANS_ID").val() : "Add"
+            }
+            $.ajax({
+                url: "/BizTransOut/QueryDetail",
+                type: "Post",
+                data: data,
+                success: function (result) {
+                    TransDetailData = result;
+                    UpdateTransDetailData();
+                },
+                error: function () { }
+            });
+            IsShowBtn(TransStatus);
+            if ($("#BUSSINESS_ID").val() == "InventoryOut") {
+                $("#lab_extend").css("display", "block");
+                $("#div_extend").css("display", "block");
+                $(".SltProduct").hide();
+            }
+        };
+
+        //更新动态TransDeatail数据
+        function UpdateTransDetailData() {
+            $("#Trans_ProductList tr:gt(0)").remove(); //移除Id为Result的表格里的行，从第二行开始（这里根据页面布局不同页变）
+            $.each(TransDetailData, function (index, item) {
+                var appendHtml = "<tr>";
+                appendHtml += "<td class='border'>" + item.materiaL_CODE + "</td>";
+                appendHtml += "<td class='border' style='width: 300px;'>" + item.materiaL_NAME + "</td>";
+                appendHtml += "<td class='border'>" + (item.specification ? item.specification : "") + "</td>";
+                appendHtml += "<td class='border'>" + item.qtY_TRANS + "</td>";
+                appendHtml += "<td class='border'>" + (item.qtY_LOCK ? item.qtY_LOCK : "") + "</td>";
+                appendHtml += "<td class='border'>" + (item.qtY_ACTUALITY ? item.qtY_ACTUALITY : "") + "</td>";
+                appendHtml += "<td class='border' style='text-align:center'>";
+                //if (modelData.status == "New")
+                //{
+                appendHtml += "<a href = '#' style='margin-right:2px;' class='btn btn-primary btn-xs' onclick =\"EditMaterial('" + item.materiaL_ID + "','" + item.batcH_NO + "')\" > <span class='glyphicon-class'>编辑</span></a >";
+                appendHtml += "<a href = '#' style='margin-left:2px;' class='btn btn-primary btn-xs' onclick =\"MoveMaterial('" + item.materiaL_ID + "','" + item.batcH_NO + "')\" > <span class='glyphicon-times'>移除</span></a >";
+                //}
+                appendHtml += "</td></tr> ";
+                //appendHtml += "<td class='text-center'><a href='#' onclick='ViewModel.Security_AddGroup(\"Model.Security_Code\",\"" + item.Group_Code + "\")'  class='btn btn-success btn-xs' data-toggle='tooltip' data-placement='top' ><i class='fa fa-check-square-o'></i><span class='glyphicon-class'>增加</span></a></td>";
+                $("#Trans_ProductList").append(appendHtml); //将返回的数据追加到表格
+            })
+        }
+
+        //显示物料列表
+        function SltProduct() {
+            ViewModel.Product_PageNO = 1;
+            InitProductData();
+            $("#ProductList").modal('show');
+        }
+
+        //物料信息模糊查询
+        function productList_btnSearch() {
+            ViewModel.Product_PageNO = 1;
+            InitProductData();
+        }
+
+        //初始化物料列表数据
+        function InitProductData() {
+            ProductData = {};
+            var data =
+            {
+                Page: ViewModel.Product_PageNO,
+                PageSize: "10",
+                MaterialCode: $("#Product_MaterialCode").val().replace(" ", ""),
+                //MaterialName: $("#Product_MaterialName").val(),
+                //Batch_No: $("#Product_Batch").val()
+            };
+            $.ajax({
+                url: "/BizTransOut/GetStockMaterialData/",
+                type: "Post",
+                data: data,
+                //beforeSend: function () {
+                //    Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                //},
+                success: function (result) {
+                    ProductData = result.list;
+                    //$("#TestJson").text(JSON.stringify(result.list));
+                    $("#productData_List tr:gt(0)").remove(); //移除Id为Result的表格里的行，从第二行开始（这里根据页面布局不同页变）
+                    $.each(result.list, function (index, item) {
+                        var material = item.material;
+                        var appendHtml = "<tr>";
+                        appendHtml += "<td class='border'>" + item.materiaL_ID + "</td>";
+                        appendHtml += "<td class='border'>" + (material ? material.materiaL_CODE : "") + "</td>";
+                        appendHtml += "<td class='border'>" + (material ? material.materiaL_NAME : "") + "</td>";
+                        appendHtml += "<td class='border'>" + (material ? material.specification : "") + "</td>";
+                        appendHtml += "<td class='border'>" + item.qty_StockCount + "</td>";
+                        appendHtml += "<td class='border'style='width:110px;'><input  type='text'style='width:120px;height:24px' id='Material_" + material.materiaL_ID + "'/></td>";
+                        appendHtml += "<td class='border' style='width:85px;'><button class='btn btn-sm' onclick=\"sltMaterialCount('" + item.qty_StockCount + "','" + item.materiaL_ID + "')\" ><i class='fa fa-check'></i>增加</button></td>";
+                        appendHtml += "</tr>";
+                        $("#productData_List").append(appendHtml); //将返回的数据追加到表格
+                    })
+                    ProductList_pageEvent(result.pageSetting);
+                },
+                complete: function () {
+                    layer.close(Loading);
+                },
+                error: function () { }
+            });
+        }
+
+        //分页设置
+        function ProductList_pageEvent(PageSet) {
+            $("#ProductList_PageInfo").html("当前第" + PageSet.pageNo + "页，每页" + PageSet.pageSize + "条记录，总有" + PageSet.totalPage + "页，总有" + PageSet.totalRowsCount + "条记录");
+            $("#ProductList_Pagination").pagination(PageSet.totalRowsCount, {
+                callback: ProductList_PageCallback,  //PageCallback() 为翻页调用次函数。
+                prev_text: "<<上一页",
+                next_text: "下一页>>",
+                items_per_page: PageSet.pageSize,
+                num_edge_entries: 2,         //两侧首尾分页条目数
+                num_display_entries: 6,      //连续分页主体部分分页条目数
+                current_page: PageSet.pageNo - 1 //当前页索引
+            });
+        }
+
+        //翻页设置
+        function ProductList_PageCallback(index, obj) {
+            ViewModel.Product_PageNO = index + 1;
+            InitProductData();
+        }
+
+        //点击增加 将当前物料添加到全局TransDetailData中 并且刷新出库单的物料列表
+        function sltMaterialCount(qty_StockCount, materiaL_ID) {
+            var objId = "Material_" + materiaL_ID;
+            var reg = /^(0|[1-9][0-9]*)$/;
+
+            if (!$("#" + objId).val()) {
+                layer.tips('"出库数量,不能为空！', '#' + objId, { tips: [4, 'black'] });
+                return;
+            }
+            if (!reg.test($("#" + objId).val())) {
+                layer.tips('"出库数量,不是数字！', '#' + objId, { tips: [4, 'black'] });
+                return;
+            }
+            if (parseInt($("#" + objId).val()) < 1) {
+                layer.tips('"出库数量,必须大于0！', '#' + objId, { tips: [4, 'black'] });
+                return;
+            }
+            if (parseInt($("#" + objId).val()) > parseInt(qty_StockCount)) {
+                layer.tips('"出库数量,不能大于库存数量！', '#' + objId, { tips: [4, 'black'] });
+                return;
+            }
+
+
+            var sltmaterial = null;
+            $.each(ProductData, function (index, item) {
+                if (item.materiaL_ID == materiaL_ID) {
+                    sltmaterial = item;
+                    return;
+                }
+            })
+
+            var transDetail = null;
+            //[{"tranS_ID": "082219", "linE_NUMBER": 1, "materiaL_ID": "M00815", "materiaL_CODE": "102051015", "materiaL_NAME": "JF-1075", "typE_ID": "Trade", "specification": "JF-1075", "model": "WM", "chart": "3", "depT_ID": null, "warehousE_ID": "HF187", "supplieR_ID": null, "batcH_NO": "Z001", "qtY_TRANS": 0, "qtystaT_TRANS": 0, "qtY_LOCK": null, "qtystaT_LOCK": null, "qtY_ACTUALITY": null, "qtystaT_ACTUALITY": null, "price": null, "total": null, "uniT_ID": "Article", "statistiC_UNIT": "KG", "sort": null, "qulitY_FLAG": "Normal", "remark": null, "locatioN_ID": null, "locatioN_NO": null, "extenD1": null, "extenD2": null, "extenD3": null, "qtY_CONTAINER": null, "qtystaT_CONTAINER": null}]
+            if (sltmaterial) {
+                $.each(TransDetailData, function (index, item) {
+                    if (item.materiaL_ID == sltmaterial.materiaL_ID) {
+                        item.qtY_TRANS = parseInt(item.qtY_TRANS) + parseInt($("#" + objId).val());
+
+                        item.qtystaT_TRANS = parseInt(item.qtY_TRANS) * parseInt(sltmaterial.material.conversioN_RATE);
+                        transDetail = item;
+                        return;
+                    }
+                })
+                var line_Number = TransDetailData ? (TransDetailData.length + 1) : 1;
+
+                if (!transDetail) {
+                    var m = sltmaterial.material;
+                    var qty_Trans = $("#" + objId).val();
+                    var qtystat_Trans = parseInt($("#" + objId).val()) * parseInt(m.conversioN_RATE);
+                    transDetail = {
+                        "tranS_ID": $("#TRANS_ID").val(),
+                        "linE_NUMBER": line_Number,
+                        "materiaL_ID": sltmaterial.materiaL_ID,
+                        "materiaL_CODE": m.materiaL_CODE,
+                        "materiaL_NAME": m.materiaL_NAME,
+                        "TYPE_ID": m.typE_ID,
+                        "specification": m.specification,
+                        "qtY_TRANS": qty_Trans,
+                        "qtystaT_TRANS": qtystat_Trans,
+                        "qtY_LOCK": null,
+                        "qtystaT_LOCK": null,
+                        "qtY_ACTUALITY": null,
+                        "qtystaT_ACTUALITY": null,
+                        "UNIT_ID": m.uniT_ID,
+                        "STATISTIC_UNIT": m.statistiC_UNIT,
+                        "QULITY_FLAG": "Normal"
+                    };
+                    TransDetailData.push(transDetail);
+                }
+                UpdateTransDetailData();
+                $("#ProductList").modal('hide');
+                layer.msg('选取物料,增加成功！', { icon: 1 });
+
+            }
+        }
+
+        //点击编辑 显示编辑物料信息面板
+        function EditMaterial(materialId, batch_NO) {
+            EditTransDetail = null;
+            $.each(TransDetailData, function (i, item) {
+                if (item.materiaL_ID == materialId && item.batcH_NO == batch_NO) {
+                    EditTransDetail = item;
+                    return;
+                }
+            });
+            $("#EditMaterialCount").modal('show');
+            $("#EditMaterial_Code").val(EditTransDetail.materiaL_CODE);
+            $("#EditMaterial_Name").val(EditTransDetail.materiaL_NAME);
+            $("#EditMaterial_sp").val(EditTransDetail.specification);
+            $("#EditMaterial_C").val(EditTransDetail.qtY_TRANS);
+            $("#EditMaterial_Q").val(EditTransDetail.qtystaT_TRANS);
+        }
+
+        //物料信息编辑确认 更新TransDetailData 刷新出库单的物料列表
+        function EditDetailCount() {
+            var reg = /^(0|[1-9][0-9]*)$/;
+            if (!$("#EditMaterial_C").val()) {
+                layer.tips('"出库物料：出库数量,不能为空！', '#EditMaterial_C', { tips: [2, 'black'] });
+                return;
+            }
+            if (!reg.test($("#EditMaterial_C").val())) {
+                layer.tips('"出库物料：出库数量,不是数字！', '#EditMaterial_C', { tips: [2, 'black'] });
+                return;
+            }
+            if (parseInt($("#EditMaterial_C").val()) < 1) {
+                layer.tips('"出库物料：出库数量,必须大于0！', '#EditMaterial_C', { tips: [2, 'black'] });
+                return;
+            }
+            if (EditTransDetail) {
+                var index = -1;
+                $.each(TransDetailData, function (i, item) {
+                    if (item.materiaL_ID == EditTransDetail.materiaL_ID && item.batcH_NO == EditTransDetail.batcH_NO) {
+                        //EditTransDetail = item;
+                        index = i;
+                        return;
+                    }
+                });
+                var rate = EditTransDetail.qtystaT_TRANS / EditTransDetail.qtY_TRANS;
+                EditTransDetail.qtY_TRANS = parseInt($("#EditMaterial_C").val());
+                EditTransDetail.qtystaT_TRANS = rate * parseInt($("#EditMaterial_C").val());
+                TransDetailData[index] = EditTransDetail;
+                UpdateTransDetailData();
+                $("#EditMaterialCount").modal('hide');
+                layer.msg('选取物料,编辑成功！', { icon: 1 });
+            }
+
+        }
+
+        //移除物料信息 更新TransDetailData 刷新出库单的物料列表
+        function MoveMaterial(materialId, batch_NO) {
+            var transDetail = null; var index;
+            $.each(TransDetailData, function (i, item) {
+                if (item.materiaL_ID == materialId && item.batcH_NO == batch_NO) {
+                    transDetail = item;
+                    index = i;
+                    return;
+                }
+            })
+            if (transDetail) {
+                layer.confirm("对物料名为-【" + transDetail.materiaL_NAME + "】进行移出，确定移出？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    TransDetailData.splice(index, 1);
+                    UpdateTransDetailData();
+                    layer.msg("【" + transDetail.materiaL_NAME + "】-物料,移出成功！", { icon: 1 });
+                }, function () { layer.closeAll(); });
+            }
+        }
+
+        //出库工单的取消事件
+        function CancelTransData() {
+            UpdateTransData("Cancel", "取消");
+        }
+
+        //出库工单的搬运完成事件
+        function TransOverTransData() {
+            UpdateTransData("TransOver", "搬运完成");
+        }
+
+        //出库工单的完成事件
+        function OverTransData() {
+            UpdateTransData("Over", "完成");
+        }
+
+        //出库工单的确认事件
+        function ConfirmTransData() {
+            if (!IsPostting) {
+                IsPostting = true;
+                var modelData = ViewModel.contact();
+                var reg = /^[1-9]+[0-9]*]*$/;
+              
+                if (!modelData.tranS_NO) {
+                    layer.tips('"物料出库工单：工单编号,不能为空！', '#ModeltranS_NO', { tips: [2, 'black'] });
+                    IsPostting = false; return;
+                }
+                if (!modelData.channeL_NO) {
+                    layer.tips('"物料出库工单：出库口,不能为空！', '#ModelchanneL_NO', { tips: [2, 'black'] });
+                    IsPostting = false; return;
+                }
+                if (!$("#ModeldatE_TRANS").val()) {
+                    layer.tips('"物料出库工单：单据时间,不能为空！', '#ModeldatE_TRANS', { tips: [2, 'black'] });
+                    IsPostting = false; return;
+                }
+                modelData.datE_TRANS = $("#ModeldatE_TRANS").val();
+                if (modelData.sort && !reg.test(modelData.sort)) {
+                    layer.tips('"物料出库工单：排序号,不是数字！', '#Modelsort', { tips: [2, 'black'] });
+                    IsPostting = false; return;
+                }
+                if (TransDetailData.length == 0) {
+                    layer.msg("物料出库工单,出库的物料不能为空！请选择出库的物料！", { icon: 3 });
+                    IsPostting = false; return;
+                }
+                $.each(BussinessData, function (index, item) {
+                    if (item.bussinesS_ID == modelData.bussinesS_ID) {
+                        modelData.inouT_FLAG = item.inouT_FLAG;
+                        return;
+                    }
+                })
+                modelData.status = "Affirm";
+                var data = { "transData": modelData, "transDetailData": TransDetailData };
+                layer.confirm("对物料出库工单确认，确定确认？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $.ajax({
+                        url: "/Trans/SaveTransData/",
+                        type: "Post",
+                        data: data,
+                        //beforeSend: function () {
+                        //    Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                        //},
+                        success: function (info) {
+                            if (info.isSuccess) {
+                                $("#ProductOutEdit").modal('hide');
+                                ViewModel.load();
+                                layer.msg("对物料出库工单进行确认成功！", { icon: 1 });
+                            }
+                            else {
+                                layer.msg("出错，对物料出库工单进行确认失败！", { icon: 1 });
+                            }
+                            IsPostting = false;
+                        },
+                        complete: function () {
+                            layer.close(Loading); IsPostting = false;
+                        },
+                        error: function () { layer.msg("对物料出库工单确认失败！", { icon: 3 }); IsPostting = false; }
+                    });
+                }, function () { layer.closeAll(); IsPostting = false; });
+            }
+        }
+
+        //更新出库单事件
+        function UpdateTransData(status, message) {
+            if (!IsPostting) {
+                IsPostting = true;
+                var modelData = ViewModel.contact();
+                modelData.status = status;
+                layer.confirm("对物料出库工单进行" + message + "，确定【" + message + "】？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $.ajax({
+                        url: "/Trans/UpdateTransData/",
+                        type: "Post",
+                        data: modelData,
+                        beforeSend: function () {
+                            Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                        },
+                        success: function (info) {
+                            if (info.isSuccess) {
+                                $("#ProductOutEdit").modal('hide');
+                                ViewModel.load();
+                                layer.msg("对物料出库工单进行" + message + "成功！", { icon: 1 });
+                            }
+                            else {
+                                layer.msg("出错，对物料出库工单进行" + message + "失败！", { icon: 1 });
+                            }
+                            IsPostting = false;
+                        },
+                        complete: function () {
+                            layer.close(Loading); IsPostting = false;
+                        },
+                        error: function () { layer.msg("对物料出库工单进行" + message + "失败！", { icon: 3 }); IsPostting = false; }
+                    });
+                }, function () { layer.closeAll(); IsPostting = false; });
+            }
+
+        }
+
+        //保存出库货单事件
+        function SaveOutData() {
+            if (!IsPostting) {
+                IsPostting = true;
+                var EditTransData = $("#EditForm").SerializeObject();
+                var reg = /(^[0-9]*)/;
+
+                //if (!EditTransData.TRANS_NO) {
+                //    layer.tips('"物料出库工单：工单编号,不能为空！', '#TRANS_NO', { tips: [2, 'black'] });
+                //    IsPostting = false; return;
+                //}
+                //if (!EditTransData.CHANNEL_NO) {
+                //    layer.tips('"物料出库工单：出库口,不能为空！', '#CHANNEL_NO', { tips: [2, 'black'] });
+                //    IsPostting = false; return;
+                //}
+                //if (!EditTransData.DATE_TRANS) {
+                //    layer.tips('"物料出库工单：单据时间,不能为空！', '#DATE_TRANS', { tips: [2, 'black'] });
+                //    IsPostting = false; return;
+                //}
+
+                //if (EditTransData.SORT < 0 || EditTransData.SORT % 1 != 0) {
+                //    layer.tips('"物料出库工单：排序号,不是非负整数！', '#SORT', { tips: [2, 'black'] });
+                //    IsPostting = false; return;
+                //}
+
+                //if (!reg.test(EditTransData.SORT)) {
+
+                //}
+                if (TransDetailData.length == 0) {
+                    layer.msg("物料出库工单,出库的物料不能为空！请选择出库的物料！", { icon: 3 });
+                    IsPostting = false; return;
+                }
+
+
+                var ActionUrl = "";
+                if (EditTransData.TRANS_ID == "" || EditTransData.TRANS_ID == "undefined") {
+                    laystring = "添加出库工单信息，确定保存？";
+                    ActionUrl = "/BizTransOut/Add";
+                    EditTransData.TRANS_ID = "";
+                }
+                else {
+                    laystring = "编辑出库工单信息，确定保存？";
+                    ActionUrl = "/BizTransOut/Edit";
+                }
+                var data = {
+                    "Status": $("#STATUS").html(),
+                    "JsonModel1": JSON.stringify(EditTransData),
+                    "JsonModel2": JSON.stringify(TransDetailData)
+                };
+                layer.confirm(laystring, { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                    $.ajax({
+                        url: ActionUrl,
+                        type: "Post",
+                        data: data,
+                        beforeSend: function () {
+                            Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                        },
+                        success: function (info) {
+                            if (info.isSuccess) {
+                                $("#ProductOutEdit").modal('hide');
+                                layer.msg("单据保存成功！", { icon: 1 });
+                                if (EditTransData.TRANS_ID == "") {
+                                    $("#TRANS_ID").val(info.messgaes);
+                                }
+                                DataRefresh("");
+                            }
+                            else {
+                                layer.msg("出错，对物料出库工单进行保存失败！", { icon: 1 });
+                            }
+                            IsPostting = false;
+                        },
+                        complete: function () {
+                            layer.close(Loading); IsPostting = false;
+                        },
+                        error: function () { layer.msg("对物料出库工单保存失败！", { icon: 3 }); IsPostting = false; }
+                    });
+                }, function () { layer.closeAll(); IsPostting = false; });
+            }
+        }
+
+        //数据刷新
+        function DataRefresh(transid) {
+            transid = $("#TRANS_ID").val();
+            $("body").loading({
+                loadingWidth: 240,
+                title: '请稍等!',
+                name: 'test',
+                discription: '界面正在加载中...',
+                direction: 'column',
+                type: 'origin',
+                // originBg:'#71EA71',
+                originDivWidth: 40,
+                originDivHeight: 40,
+                originWidth: 6,
+                originHeight: 6,
+                smallLoading: false,
+                loadingMaskBg: 'rgba(0,0,0,0.2)'
+            });
+            setTimeout(function () {
+                removeLoading('test');
+            }, 1000);
+            location.href = "/BizTransOut/IndexDetail?id=" + transid;
+        }
+
+        //删除当前单据信息
+        var DeleteTransData = function () {
+            var data = {
+                "Id": $("#TRANS_ID").val(),
+                "Status": $("#STATUS").html()
+            };
+            layer.confirm("确定删除该单据信息？", { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                $.ajax({
+                    url: "/BizTransOut/Delete/",
+                    type: "Post",
+                    data: data,
+                    beforeSend: function () {
+                        Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                    },
+                    success: function (info) {
+                        layer.msg(info.messgaes, { icon: 1 });
+                        location.href = "/BizTransOut/Index/";
+                    },
+                    complete: function () {
+                        layer.close(Loading);
+                        IsPostting = false;
+                    },
+                    error: function () { layer.msg("对容器信息删除失败！", { icon: 3 }); IsPostting = false; }
+                });
+            }, function () { layer.closeAll(); IsPostting = false; });
+
+
+        }
+
+        //删除当前单据信息
+        var UpdateTransState = function (StateCode) {
+            var ActionUrl = "";
+            var Message = "";
+            var data = {
+                "Id": $("#TRANS_ID").val(),
+                "Status": StateCode
+            };
+            if (StateCode == "Affirm") {
+
+                //var transAUnm = "";
+
+                //alert(transAUnm);
+
+                //$.ajax({
+                //    url: "/Trans/GetAffirTransNum/",
+                //    type: "Post",
+                //    data: {},
+                //    sucess: function (result) {
+                //        alert(result);
+                //        transAUnm = result;
+                //    }
+                //});
+
+                //if (!transAUnm) {
+                //    layer.msg("请等待确认单据盘点完成！", { icon: 1 });
+                //    return;
+                //}
+
+                ActionUrl = "/BizTransOut/Affirm";
+                Message = "确定确认当前工单？";
+            }
+            if (StateCode == "Cancel") {
+                ActionUrl = "/BizTransOut/Cancel";
+                Message = "确定取消当前工单？";
+            }
+            if (StateCode == "Over") {
+                ActionUrl = "/BizTransOut/Finish";
+                Message = "确定完成当前工单？";
+            }
+
+            layer.confirm(Message, { icon: 3, btn: ['确 定', '取 消'] }, function () {
+                $.ajax({
+                    url: ActionUrl,
+                    type: "Post",
+                    data: data,
+                    beforeSend: function () {
+                        Loading = layer.msg('加载中', { icon: 16, shade: 0.5 });
+                    },
+                    success: function (info) {
+                        if (info.isSuccess) {
+                            layer.msg("单据信息更新成功！", { icon: 1 });
+                            var id = $("#TRANS_ID").val();
+                            DataRefresh(id);
+                        }
+                        //else {
+                        //    layer.msg("出错，单据信息更新成功！", { icon: 1 });
+                        //}
+                        IsPostting = false;
+                    },
+                    complete: function () {
+                        layer.close(Loading);
+                        IsPostting = false;
+                    },
+                    error: function () { layer.msg("单据信息更新失败！", { icon: 3 }); IsPostting = false; }
+                });
+            }, function () { layer.closeAll(); IsPostting = false; });
+
+
+        }
+
+        //返回Index
+        function ReturnIndex(transid) {
+            location.href = "/BizTransOut/Index";
+        }
+
+
+        //返回
+        function GoBack() {
+            //指定参数名称，用指定参数名称接收
+            location.href = "/BizTransOut/Index?IFBack=true";
+        }
+
+
+    </script>
+}

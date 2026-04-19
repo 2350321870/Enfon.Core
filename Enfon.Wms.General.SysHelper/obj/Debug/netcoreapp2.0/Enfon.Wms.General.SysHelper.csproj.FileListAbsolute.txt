@@ -1,0 +1,15 @@
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.deps.json
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.Common.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.Common.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\bin\Debug\netcoreapp2.0\Enfon.EntityDataModel.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.csproj.AssemblyReference.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.GeneratedMSBuildEditorConfig.editorconfig
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.AssemblyInfoInputs.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.AssemblyInfo.cs
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.csproj.CoreCompileInputs.cache
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.dll
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wms.General.SysHelper.pdb
+D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Wms.General.SysHelper\obj\Debug\netcoreapp2.0\Enfon.Wm.3A99A028.Up2Date

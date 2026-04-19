@@ -1,0 +1,248 @@
+﻿@{
+    ViewData["Title"] = "普洛斯密集库出入库统计表";
+}
+<section id="page-content" style="margin-left:0px;width:150%">
+    <div class="body-content animated fadeIn" style="width:100%;">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel rounded shadow no-overflow ">
+                    <div class="panel-heading">
+                        @*displaynavbar*@
+                        <div class="pull-right">
+                            <button class="btn btn-sm" data-action="collapse" data-container="body" data-toggle="tooltip" data-placement="top"><i class="fa fa-angle-down fa-2x"></i></button>
+                        </div>
+                    </div>
+                    <div class="panel-body bs-docs-example form-inline text-left">
+                        @*<span id="basic-addon2">物料编码:</span>
+                        <input id="materCode" style="width:110px;font-size:12px;" type="text" class="form-control" />*@
+                        &nbsp;&nbsp;&nbsp;<span id="basic-addon2">时间区间:</span>
+                        <input id="txtStartDate" style="width:110px;font-size:12px;" type="text" class="form-control" onclick="WdatePicker({ maxDate: '#F{$dp.$D(\'txtEndDate\')}', dateFmt: 'yyyy-MM-dd' })" />
+                        <span id="basic-addon2">至</span>
+                        <input id="txtEndDate" type="text" style="width:110px;font-size:12px;" class="form-control" onclick="WdatePicker({ minDate: '#F{$dp.$D(\'txtStartDate\')}', dateFmt: 'yyyy-MM-dd' })" />
+                        <button class="Query btn btn-sm" data-toggle="tooltip" data-placement="top" data-title="查询" onclick="ReflshMyChartForShift()"><i class="fa fa-search fa-2x"></i></button>
+                    </div>
+                    <div>
+                        <div id="MyChartShift" style="width:100%;height:600px;margin-top:20px;"></div>
+                        <div id="MyChartMater" style="width:100%;height:800px;margin-top:20px;"></div>
+                        @*<div id="MyChartDetail" style="width:100%;height:600px;margin-top:20px;"></div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<environment include="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/echarts/echarts.js"></script>
+</environment>
+<environment exclude="Development">
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/echarts/echarts.js"></script>
+</environment>
+
+
+@section scripts{
+    <script type="text/javascript">
+        SetSearchInitDate(7);
+        var dataForMaterList = [];
+        var dataForShiftList = [];
+
+        $(function () {
+            InitMyChartForShift();
+            InitMyChartForMater();
+            
+            InitChartShiftView();
+            InitChartMaterView();
+   
+        });
+
+        //初始化统计表
+        function InitChartShiftView() {
+            //初始化班次统计图表
+            var MyChartShift = echarts.init(document.getElementById('MyChartShift'));
+            MyChartShift.setOption({
+                title: {
+                    text: '普洛斯密集库出入库班次统计表(按班次统计，统计单位PCS)',
+                    subtext: '',
+                    x: 'center'
+                },
+                legend: {
+                    left: 'center',
+                    padding: 30,
+                },
+                tooltip: {},
+                toolbox: {//工具栏,内置有导出图片，数据视图，动态类型切换，数据区域缩放，重置五个工具。
+                    feature: {//各工具配置项。
+                        dataView: {//数据视图工具，可以展现当前图表所用的数据，编辑后可以动态更新。
+                            show: true,//是否显示组件。
+                            readOnly: false
+                        },
+                        magicType: {//动态类型切换 示例：feature: { magicType: {type: ['line', 'bar', 'stack', 'tiled']}}
+                            show: true,
+                            type: ['line', 'bar']
+                        },
+                        restore: {//配置项还原。
+                            show: true
+                        },
+                        saveAsImage: {//保存为图片。
+                            show: true
+                        }
+                    }
+                },
+                grid: {
+                    left: '3%',   //距离左边的距离
+                    right: '6%', //距离右边的距离
+                    bottom: '8%',//距离下边的距离
+                    top: '12%' //距离上边的距离
+                },
+                dataset: {
+                    // 提供一份数据。
+                    source: dataForShiftList
+                },
+                // 声明一个 X 轴，类目轴（category）。默认情况下，类目轴对应到 dataset 第一列。
+                xAxis: {
+                    type: 'category',
+                    axisLabel: {
+                    }
+                },
+
+                // 声明一个 Y 轴，数值轴。
+                yAxis: {},
+                // 声明多个 bar 系列，默认情况下，每个系列会自动对应到 dataset 的每一列。
+                series: [
+                    { type: 'bar' },
+                    { type: 'bar' },
+                    { type: 'bar' },
+                    { type: 'bar' }
+                ]
+            });
+        }
+
+        //初始化统计表
+        function InitChartMaterView() {
+            //初始化物料统计出入库图表
+            var MyChartMater = echarts.init(document.getElementById('MyChartMater'));
+            MyChartMater.setOption({
+                title: {
+                    text: '普洛斯密集库出入库统计表(按物料统计,统计单位PCS)',
+                    subtext: '',
+                    x: 'center'
+                },
+                legend: {
+                    left: 'center',
+                    padding: 30,
+                },
+                tooltip: {},
+                toolbox: {//工具栏,内置有导出图片，数据视图，动态类型切换，数据区域缩放，重置五个工具。
+                    feature: {//各工具配置项。
+                        dataView: {//数据视图工具，可以展现当前图表所用的数据，编辑后可以动态更新。
+                            show: true,//是否显示组件。
+                            readOnly: false
+                        },
+                        magicType: {//动态类型切换 示例：feature: { magicType: {type: ['line', 'bar', 'stack', 'tiled']}}
+                            show: true,
+                            type: ['line', 'bar']
+                        },
+                        restore: {//配置项还原。
+                            show: true
+                        },
+                        saveAsImage: {//保存为图片。
+                            show: true
+                        }
+                    }
+                },
+                grid: {
+                    left: '3%',   //距离左边的距离
+                    right: '6%', //距离右边的距离
+                    bottom: '8%',//距离下边的距离
+                    top: '12%' //距离上边的距离
+                },
+                dataset: {
+                    // 提供一份数据。
+                    source: dataForMaterList
+
+                    //    [
+                    //    dataMenu,
+                    //    dataForMaterList
+                    //]
+                },
+                // 声明一个 X 轴，类目轴（category）。默认情况下，类目轴对应到 dataset 第一列。
+                xAxis: {
+                    type: 'category',
+                    axisLabel: {
+                        interval: 0, rotate: -45
+                    }
+                },
+
+                // 声明一个 Y 轴，数值轴。
+                yAxis: {},
+                // 声明多个 bar 系列，默认情况下，每个系列会自动对应到 dataset 的每一列。
+                series: [
+                    { type: 'bar' },
+                    { type: 'bar' }
+                ]
+            });
+        }
+
+        //初始化班次统计的数据
+        function InitMyChartForShift() {
+            dataForShiftList = [];
+            var dataForShiftMenu = ['product', '白班出库', '白班入库', '夜班出库', '夜班入库'];
+            dataForShiftList.push(dataForShiftMenu);
+            var param = {
+                "MaterCode": $("#materCode").val(),
+                "STime": $("#txtStartDate").val(),
+                "ETime": $("#txtEndDate").val()
+            };
+            $.ajax({
+                url: "/RptDataChart/GetShiftInoutData/",
+                type: "Post",
+                data: param,
+                dataType: "Json",
+                async: false,
+                success: function (data) {
+                    $.each(data, function (index, item) {
+                        var dataTemp = [item.date, item.dayOutNum, item.dayInNum, item.nightOutNum, item.nightInNum];
+                        dataForShiftList.push(dataTemp);
+                    });
+                }
+            });
+        }
+
+        //初始化物料出入库统计数据
+        function InitMyChartForMater() {
+            dataForMaterList = [];
+            var dataForMaterMenu = ['product', '入库', '出库'];
+            dataForMaterList.push(dataForMaterMenu);
+
+            var param = {
+                "MaterCode": $("#materCode").val(),
+                "STime": $("#txtStartDate").val(),
+                "ETime": $("#txtEndDate").val()
+            };
+
+            $.ajax({
+                url: "/RptDataChart/GetStatisData/",
+                type: "Post",
+                data: param,
+                dataType: "Json",
+                async: false,
+                success: function (data) {
+                    for (var i = 0; i < data.length; i++) {
+                        var dataTemp = [data[i].materCode, data[i].outNum, data[i].inNum];
+                        dataForMaterList.push(dataTemp);
+                    }
+                }
+            });
+        }
+
+        //刷新班次统计的数据
+        function ReflshMyChartForShift() {
+            InitMyChartForShift();
+            InitMyChartForMater();
+            InitChartShiftView();
+            InitChartMaterView(); 
+        }
+    </script>
+}

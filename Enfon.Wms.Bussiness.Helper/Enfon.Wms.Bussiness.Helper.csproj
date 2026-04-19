@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Enfon.Common\Enfon.Common.csproj" />
+    <ProjectReference Include="..\Enfon.EntityDataModel\Enfon.EntityDataModel.csproj" />
+    <ProjectReference Include="..\Enfon.Wms.General.SysHelper\Enfon.Wms.General.SysHelper.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,62 @@
+﻿@model Enfon_Web.Models.LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>华为WMS登录</title>
+    <meta name="description" content="particles.js is a lightweight JavaScript library for creating particles.">
+    <meta name="author" content="Vincent Garreau" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="~/css/login/reset.css" rel="stylesheet" />
+    <link href="~/css/login/style.css" rel="stylesheet" />
+</head>
+<body onload="loadTopWindow()">
+    <div id="particles-js">
+        <div class="login" >
+            <form method="post" asp-controller="Account" asp-action="Login">
+                <div class="login-top">
+                    WMS登录
+                </div>
+                <div class="login-center clearfix">
+                    <div class="login-center-img"><img src="~/images/name.png" /></div>
+                    <div class="login-center-input">
+                        @Html.TextBoxFor(m => m.UserNO, new { @style = "color:#999;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif", @placeholder = "用户名" })
+                        <div class="login-center-input-text">用户名</div>
+                    </div>
+                </div>
+                <div class="login-center clearfix">
+                    <div class="login-center-img"><img src="~/images/password.png" /></div>
+                    <div class="login-center-input">
+                        @Html.PasswordFor(m => m.Password, new { @style = "color:#999;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif", @placeholder = "密码" })
+                        <div class="login-center-input-text">密码</div>
+                    </div>
+                </div>
+                <div style="margin:auto;width: 250px;height:40px;">
+                    <input class="login-button" type="submit" value="登 录" />
+                </div>
+            </form>
+            <div id="myAlert" class="forgot-hint">
+                <span asp-validation-for="UserNO" class="text-danger"></span>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="sk-rotating-plane" style="width:200px;height:100px;position:fixed;right:0;bottom:0;background-image:url(/images/logo.png)"></div>
+       @* <span>CopyRight © 2014 - 2018上海音锋机器人股份有限公司 WMS管理系统 &技术： 上海音锋</span>*@
+    </div>
+    <!-- scripts -->
+    @*<script src="~/js/particles.min.js"></script>*@
+    @*<script src="~/js/app.js"></script>*@
+    <script type="text/javascript">
+        //判断当前窗口是否有顶级窗口，如果有就让当前的窗口的地址栏发生变化，
+        //这样就可以让登陆窗口显示在整个窗口了
+        function loadTopWindow() {
+            if (window.top != null && window.top.document.URL != document.URL) {
+                window.top.location = document.URL;
+            }
+        }
+    </script>
+</body>
+</html>
