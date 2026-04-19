@@ -287,24 +287,23 @@
                         if (i == 0) {
                             LocLi = "<div class='Area" + val.areaCode + "' style='text-align:center;float:left;margin-left:5px;width:" + (val.rowCount + val.relCount)/16*95+"%;'>"
                             LocLi += "<div class='locdiv'>";
+                            var currentRowCode = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;'>";
-                                if (val.rowCode < 10) {
-                                    val.rowCode = "0" + val.rowCode;
-                                }
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
                                     LocLiCode = j;
-                                    LocLiid = "" + RelArea + "" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li id='" + LocLiid + "' style='width:" + 1 / TheoryColumCount * 94 + "%;' data-locno='" + val.LocId + "'></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid + "' style='width:" + 1 / TheoryColumCount * 94 + "%;' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             } 
                             if (result[i].RelCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                var relAreaForRight = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
                                     LocLiCode = j;
-                                    LocLiid = "3" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li id='" + LocLiid + "' style='width: " + 1 / RelTheoryColumCount * 94+"%;' data-locno='" + val.LocRelate + "'></li>";
+                                    LocLiid = "" + relAreaForRight + "" + currentRowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid + "' style='width: " + 1 / RelTheoryColumCount * 94+"%;' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -312,29 +311,28 @@
                         }
                         else if (result[i].areaCode == result[i - 1].areaCode) {
                             LocLi += "<div class='locdiv'>";
-                            if (val.rowCode < 10) {
-                                val.rowCode = "0" + val.rowCode;
-                            }
+                            var currentRowCode2 = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
-                                    if (val.areaCode == "1") {
+                                    if (val.areaCode == 1) {
                                         LocLiCode = j;
                                     }
                                     else {
                                         LocLiCode = result[i].rowCount - j + 1;
                                     }
-                                    LocLiid = "" + RelArea + "" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li id='" + LocLiid +"'  style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + val.LocId + "'></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode2 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid +"'  style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
                             if (result[i].relCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + RelTheoryColumCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                var relAreaForRight2 = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
                                     LocLiCode = j;
-                                    LocLiid = "3" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li id='" + LocLiid+"' data-locno='" + val.LocRelate + "' style = 'width:" + 1 / RelTheoryColumCount * 94 +"%;'></li>";
+                                    LocLiid = "" + relAreaForRight2 + "" + currentRowCode2 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid+"' data-locno='" + LocLiid + "' style = 'width:" + 1 / RelTheoryColumCount * 94 +"%;'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -352,37 +350,29 @@
                                 LocLi += "<div class='locdiv'></div>";
                             }
                             LocLi += "<div class='locdiv'>";
-                            if (val.rowCode < 10) {
-                                val.rowCode = "0" + val.rowCode;
-                            }
+                            var currentRowCode3 = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount)*98 + "%;margin-left:0px;overflow:hidden;' > ";
                                
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
-                                    if (val.areaCode == "1") {
+                                    if (val.areaCode == 1) {
                                         LocLiCode = j;
                                     }
                                     else {
                                         LocLiCode = result[i].rowCount - j + 1;
                                     }
-                                    LocLiid = "" + RelArea + "" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li  id='" + LocLiid +"' style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + val.LocId + "'></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode3 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li  id='" + LocLiid +"' style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
                             if (result[i].relCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
-                              
+                                var relAreaForRight3 = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
                                     LocLiCode = j;
-                                    if (val.areaCode == 2) {
-                                        RelArea = 3;
-                                    }
-                                    else {
-                                        RelArea = 4;
-                                    }
-                                    LocLiid = "" + RelArea + "" + val.rowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
-                                    LocLi += "<li id='" + LocLiid +"' data-locno='" + val.LocRelate + "' style='width:" + 1 / RelTheoryColumCount * 94 + "%;'></li>";
+                                    LocLiid = "" + relAreaForRight3 + "" + currentRowCode3 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid +"' data-locno='" + LocLiid + "' style='width:" + 1 / RelTheoryColumCount * 94 + "%;'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -418,9 +408,10 @@
         }
 
         var bindClickEvent = function() {
-            $("li").on("click", function() {
-                var locNo = $(this).data("locno");
-                if (locNo) {
+            $(".content").off("click", "li");
+            $(".content").on("click", "li", function() {
+                var locNo = $(this).attr("data-locno");
+                if (locNo && locNo !== "undefined") {
                     getCtnrInfoByLocNo(locNo);
                 }
             });

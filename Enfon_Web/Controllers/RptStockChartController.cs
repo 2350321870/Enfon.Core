@@ -119,34 +119,61 @@ namespace Enfon_Web.Controllers
         {
             try
             {
-                var location = _dbContext.EFWMS_LOCATION
+                EFWMS_LOCATION location = null;
+                int? containerSort = null;
+
+                location = _dbContext.EFWMS_LOCATION
                     .Where(m => m.LOCATION_NO == locationNo)
                     .FirstOrDefault();
+
+                if (location == null)
+                {
+                    var parsed = ParseLocLiid(locationNo);
+                    if (parsed != null)
+                    {
+                        int lieId = parsed.Value.LieId;
+                        int rowId = parsed.Value.RowId;
+                        int sort = parsed.Value.Sort;
+
+                        location = _dbContext.EFWMS_LOCATION
+                            .Where(m => m.LIE_ID == lieId && m.ROW_ID == rowId)
+                            .FirstOrDefault();
+
+                        containerSort = sort;
+                    }
+                }
 
                 if (location == null)
                 {
                     return Json(new { isSuccess = false, message = "货位不存在" });
                 }
 
-                var ctnrList = (from c in _dbContext.EFWMS_CONTAINER
+                var ctnrQuery = from c in _dbContext.EFWMS_CONTAINER
                                 join cd in _dbContext.EFWMS_CONTAINERDETAIL on c.CONTAINER_ID equals cd.CONTAINER_ID
                                 where c.LOCATION_ID == location.LOCATION_ID && c.SORT >= 0
-                                select new LocCtnrInfoViewModel
-                                {
-                                    ContainerNo = c.CONTAINER_NO,
-                                    ContainerId = c.CONTAINER_ID,
-                                    MaterialId = cd.MATERIAL_ID,
-                                    MaterialCode = cd.MATERIAL_CODE,
-                                    MaterialName = cd.MATERIAL_NAME,
-                                    BatchNo = cd.BATCH_NO,
-                                    QtyStock = cd.QTY_STOCK,
-                                    LocationNo = location.LOCATION_NO,
-                                    LocationId = location.LOCATION_ID,
-                                    LocationName = location.LOCATION_NAME,
-                                    DateIn = c.DATE_IN,
-                                    RAIL_NO = location.RAIL_NO,
-                                    LIE_ID = location.LIE_ID
-                                }).ToList();
+                                select new { c, cd };
+
+                if (containerSort.HasValue)
+                {
+                    ctnrQuery = ctnrQuery.Where(x => x.c.SORT == containerSort.Value);
+                }
+
+                var ctnrList = ctnrQuery.Select(x => new LocCtnrInfoViewModel
+                {
+                    ContainerNo = x.c.CONTAINER_NO,
+                    ContainerId = x.c.CONTAINER_ID,
+                    MaterialId = x.cd.MATERIAL_ID,
+                    MaterialCode = x.cd.MATERIAL_CODE,
+                    MaterialName = x.cd.MATERIAL_NAME,
+                    BatchNo = x.cd.BATCH_NO,
+                    QtyStock = x.cd.QTY_STOCK,
+                    LocationNo = location.LOCATION_NO,
+                    LocationId = location.LOCATION_ID,
+                    LocationName = location.LOCATION_NAME,
+                    DateIn = x.c.DATE_IN,
+                    RAIL_NO = location.RAIL_NO,
+                    LIE_ID = location.LIE_ID
+                }).ToList();
 
                 if (ctnrList == null || ctnrList.Count == 0)
                 {
@@ -166,6 +193,29 @@ namespace Enfon_Web.Controllers
             catch (Exception ex)
             {
                 return Json(new { isSuccess = false, message = ex.Message });
+            }
+        }
+
+        private (int LieId, int RowId, int Sort)? ParseLocLiid(string locLiid)
+        {
+            if (string.IsNullOrEmpty(locLiid) || locLiid.Length < 5)
+            {
+                return null;
+            }
+
+            try
+            {
+                int sort = int.Parse(locLiid.Substring(locLiid.Length - 2, 2));
+
+                int rowId = int.Parse(locLiid.Substring(locLiid.Length - 4, 2));
+
+                int lieId = int.Parse(locLiid.Substring(0, locLiid.Length - 4));
+
+                return (lieId, rowId, sort);
+            }
+            catch
+            {
+                return null;
             }
         }
 

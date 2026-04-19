@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0BWAx7CY+lftKR0IYJhz7vug3Df2le5PREcRabqXO/DeqlNguyC6QLgjjCPgM/Og4OSF47fxlVCY40rc/muBBQ==",
+  "dgSpecHash": "dkLBfmcwLswyfFe4BT5/YCvz46yb2nPBgdQ7U6ODvDDYn4O681WPpV5mHOh1/mMTZ05oUpjjskMd4DwivlNJ3w==",
   "success": true,
-  "projectFilePath": "d:\\works\\test\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj",
+  "projectFilePath": "D:\\works\\test\\Enfon.Core\\Enfon.Wms.Bussiness.Helper\\Enfon.Wms.Bussiness.Helper.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrator\\.nuget\\packages\\dotnetcore.npoi\\1.2.1\\dotnetcore.npoi.1.2.1.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\dotnetcore.npoi.core\\1.2.1\\dotnetcore.npoi.core.1.2.1.nupkg.sha512",
