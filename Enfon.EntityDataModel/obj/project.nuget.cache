@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "1/qLnEdNRyM=",
+  "dgSpecHash": "UVDy7hldNWfUuh8q5uWpISQOrAOda1IwadOO1HqdHqrsNPJIA21YyFM1MNpQYL9zcUNF1W8FjXPy0cCbXOYhhQ==",
   "success": true,
-  "projectFilePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
+  "projectFilePath": "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrator\\.nuget\\packages\\libuv\\1.10.0\\libuv.1.10.0.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\microsoft.applicationinsights\\2.4.0\\microsoft.applicationinsights.2.4.0.nupkg.sha512",
@@ -299,30 +299,5 @@
     "C:\\Users\\Administrator\\.nuget\\packages\\system.xml.xpath.xdocument\\4.3.0\\system.xml.xpath.xdocument.4.3.0.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\windowsazure.storage\\8.1.4\\windowsazure.storage.8.1.4.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.0.8 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-cgpw-2gph-2r9g",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.0"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.0.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-7mfr-774f-w5r9",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.0"
-      ]
-    }
-  ]
+  "logs": []
 }
