@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "任务维护管理";
 }
 
@@ -94,6 +94,7 @@
                                     <th>托盘编号</th>
                                     <th>源地址</th>
                                     <th>目标地址</th>
+                                    <th>优先级</th>
                                     <th>创建日期</th>
                                     <th>开始时间</th>
                                     <th>结束时间</th>
@@ -114,6 +115,7 @@
                                     <td class="border-right"><a href="#" ng-click="EditMaterial(item)">{{item.carryTask.containeR_NUM}}</a></td>
                                     <td class="border-right">{{item.carryTask.source}}</td>
                                     <td class="border-right">{{item.carryTask.destination}}</td>
+                                    <td class="border-right">{{item.carryTask.priority}}</td>
                                     <td class="border-right">{{item.carryTask.creatE_TIME}}</td>
                                     <td class="border-right">{{item.carryTask.begiN_TIME}}</td>
                                     <td class="border-right">{{item.carryTask.enD_TIME}}</td>

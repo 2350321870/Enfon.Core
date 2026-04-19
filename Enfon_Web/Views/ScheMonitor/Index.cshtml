@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "调度监控界面";
 }
 
@@ -82,6 +82,7 @@
                                         <th>IP/端口号</th>
                                         <th>控制类型</th>
                                         <th>类型名称</th>
+                                        <th>当前位置</th>
                                         <th>实时电量</th>
                                         <th class="text-center">操作</th>
                                     </tr>
@@ -95,6 +96,7 @@
                                         <td class="border-right">{{item.iniT_PARAM}}</td>
                                         <td class="border-right">{{item.type}}</td>
                                         <td class="border-right">{{item.typE_NAME}}</td>
+                                        <td class="border-right">{{item.currentLocation}}</td>
                                         <td class="border-right">{{item.remark}}</td>
                                         <td class="text-center">
                                             <a href="#" ng-click="InstantChanger(item)" class="btn btn-primary btn-xs" data-toggle="tooltip" data-placement="top"><i class="fa fa-battery-1 fa-2x"></i><span class="glyphicon-class" style="margin-left:2px;padding-bottom:2px;">子车充电</span></a>
