@@ -1,3 +1,8 @@
 is_global = true
 build_property.RootNamespace = Enfon.EntityDataModel
-build_property.ProjectDir = D:\works\test\Enfon.Core\Enfon.EntityDataModel\
+build_property.ProjectDir = d:\works\test\Enfon.Core\Enfon.EntityDataModel\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 
