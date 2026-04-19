@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "sXV1BazEzCY=",
+  "dgSpecHash": "FMMZV5Vow4BL7XH4AWBmtHJcR/6XpiW6VCbHVCbKywCJUPcG6slQ7tUGfy+9JBdcl49MOGIIj8eydIDBBqZ/xQ==",
   "success": true,
-  "projectFilePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
+  "projectFilePath": "d:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrator\\.nuget\\packages\\dotnetcore.npoi\\1.2.1\\dotnetcore.npoi.1.2.1.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\dotnetcore.npoi.core\\1.2.1\\dotnetcore.npoi.core.1.2.1.nupkg.sha512",
@@ -306,30 +306,5 @@
     "C:\\Users\\Administrator\\.nuget\\packages\\system.xml.xpath.xdocument\\4.3.0\\system.xml.xpath.xdocument.4.3.0.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\windowsazure.storage\\8.1.4\\windowsazure.storage.8.1.4.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.Http\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-hxrm-9w7p-39cc",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
-      "libraryId": "Microsoft.AspNetCore.Http",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.0"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.0.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-7mfr-774f-w5r9",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.0"
-      ]
-    }
-  ]
+  "logs": []
 }
