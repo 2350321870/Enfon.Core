@@ -1,4 +1,4 @@
-﻿// ***********************************************************************
+// ***********************************************************************
 // Assembly         : Enfon_Web
 // Author           : 顾勤超
 // Created          : 05-27-2019
@@ -76,11 +76,55 @@ namespace Enfon_Web.Controllers
             var dbCtrlList = _dbContext.EFWCS_CONTROLLER.OrderBy(m => m.CONTROLLER_ID).ToList();
 
             CtrlList.EclCtrl = dbCtrlList.Where(m => m.TYPE.Equals("ElecCtrl")).ToList();
-            CtrlList.ShuttleCtrl = dbCtrlList.Where(m => m.TYPE.Equals("ShuttleCtrl")).OrderBy(m => m.CONTROLLER_ID).ToList();
             CtrlList.RgvCtrl = dbCtrlList.Where(m => m.TYPE.Equals("RgvCtrl")).OrderBy(m => m.CONTROLLER_ID).ToList();
             CtrlList.LedCtrl = dbCtrlList.Where(m => m.TYPE.Equals("LEDCtrl")).OrderBy(m => m.CONTROLLER_ID).ToList();
 
+            var shuttleCtrlList = dbCtrlList.Where(m => m.TYPE.Equals("ShuttleCtrl")).OrderBy(m => m.CONTROLLER_ID).ToList();
+            var equipSchedulerList = _dbContext.EFWCS_EQUIPSCHEDULER.ToList();
+            var locationList = _dbContext.EFWMS_LOCATION.ToList();
+
+            CtrlList.ShuttleCtrl = (from ctrl in shuttleCtrlList
+                                     join es in equipSchedulerList on ctrl.CONTROLLER_ID equals es.CONTROLLER_ID into esJoin
+                                     from es in esJoin.DefaultIfEmpty()
+                                     join loc in locationList on es.LOCCTRL_ID equals loc.LOCATION_ID into locJoin
+                                     from loc in locJoin.DefaultIfEmpty()
+                                     select new ShuttleCtrlViewModel
+                                     {
+                                         WAREHOUSE_ID = ctrl.WAREHOUSE_ID,
+                                         CONTROLLER_ID = ctrl.CONTROLLER_ID,
+                                         DESCRIPTION = ctrl.DESCRIPTION,
+                                         ISVALID = ctrl.ISVALID,
+                                         INIT_PARAM = ctrl.INIT_PARAM,
+                                         CLASS_NAME = ctrl.CLASS_NAME,
+                                         COMMAND_POLICY = ctrl.COMMAND_POLICY,
+                                         TYPE = ctrl.TYPE,
+                                         EXCEPTION_MODE = ctrl.EXCEPTION_MODE,
+                                         REMARK = ctrl.REMARK,
+                                         TYPE_NAME = ctrl.TYPE_NAME,
+                                         CurrentLocation = GetCurrentLocation(es, loc)
+                                     }).ToList();
+
             return Json(CtrlList);
+        }
+
+        private string GetCurrentLocation(EFWCS_EQUIPSCHEDULER equipScheduler, EFWMS_LOCATION location)
+        {
+            if (equipScheduler == null || string.IsNullOrEmpty(equipScheduler.LOCCTRL_ID))
+            {
+                return string.Empty;
+            }
+
+            if (location == null || string.IsNullOrEmpty(location.LOCATION_NAME))
+            {
+                return $"在母车{equipScheduler.LOCCTRL_ID}";
+            }
+
+            if (location.LOCATION_NAME.Length < 3)
+            {
+                return $"在母车{equipScheduler.LOCCTRL_ID}";
+            }
+
+            return location.LOCATION_NAME;
         }
 
         /// <summary>
