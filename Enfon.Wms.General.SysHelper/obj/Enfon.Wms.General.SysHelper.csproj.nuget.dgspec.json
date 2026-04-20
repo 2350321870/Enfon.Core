@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {}
+    "D:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {}
   },
   "projects": {
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+    "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "projectUniqueName": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
         "projectName": "Enfon.Common",
-        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\obj\\",
+        "outputPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
@@ -39,11 +39,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -83,14 +78,14 @@
         }
       }
     },
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
+    "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
+        "projectUniqueName": "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
         "projectName": "Enfon.EntityDataModel",
-        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
+        "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\obj\\",
+        "outputPath": "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
@@ -112,8 +107,8 @@
           "netcoreapp2.0": {
             "targetAlias": "netcoreapp2.0",
             "projectReferences": {
-              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
-                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
+              "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+                "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
               }
             }
           }
@@ -122,11 +117,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -170,14 +160,14 @@
         }
       }
     },
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {
+    "D:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
+        "projectUniqueName": "D:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
         "projectName": "Enfon.Wms.General.SysHelper",
-        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
+        "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\Enfon.Wms.General.SysHelper.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Wms.General.SysHelper\\obj\\",
+        "outputPath": "D:\\works\\test\\Enfon.Core\\Enfon.Wms.General.SysHelper\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
@@ -199,11 +189,11 @@
           "netcoreapp2.0": {
             "targetAlias": "netcoreapp2.0",
             "projectReferences": {
-              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
-                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
+              "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+                "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj"
               },
-              "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
-                "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj"
+              "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj": {
+                "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.EntityDataModel\\Enfon.EntityDataModel.csproj"
               }
             }
           }
@@ -212,11 +202,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {

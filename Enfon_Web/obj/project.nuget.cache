@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SRJQBn5lj/s=",
+  "dgSpecHash": "tT9vdau6kYkX0wcgJfVSL5X2tbhfxopYpq2Wa4ESBWz+Dil3mdqLz5fPxU0S4BIXvov/LusbUxVwcSQIqz44fA==",
   "success": true,
-  "projectFilePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
+  "projectFilePath": "D:\\works\\test\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrator\\.nuget\\packages\\buildbundlerminifier\\2.8.391\\buildbundlerminifier.2.8.391.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\dotnetcore.npoi\\1.2.1\\dotnetcore.npoi.1.2.1.nupkg.sha512",
@@ -368,10 +368,8 @@
     {
       "code": "NU1608",
       "level": "Warning",
-      "message": "检测到的包版本在依赖项约束之外: Microsoft.CodeAnalysis.CSharp.Workspaces 2.3.1 需要 Microsoft.CodeAnalysis.CSharp (= 2.3.1)，但版本 Microsoft.CodeAnalysis.CSharp 2.8.0 已解决。",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
+      "message": "检测到的包版本在依赖项约束之外: Microsoft.CodeAnalysis.CSharp.Workspaces 2.3.1 需要 Microsoft.CodeAnalysis.CSharp (= 2.3.1)，但版本 Microsoft.CodeAnalysis.CSharp 2.8.0 已解决。",
       "libraryId": "Microsoft.CodeAnalysis.CSharp",
       "targetGraphs": [
         ".NETCoreApp,Version=v2.1"
@@ -380,227 +378,9 @@
     {
       "code": "NU1608",
       "level": "Warning",
+      "warningLevel": 1,
       "message": "检测到的包版本在依赖项约束之外: Microsoft.CodeAnalysis.Workspaces.Common 2.3.1 需要 Microsoft.CodeAnalysis.Common (= 2.3.1)，但版本 Microsoft.CodeAnalysis.Common 2.8.0 已解决。",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
       "libraryId": "Microsoft.CodeAnalysis.Common",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-23cv-jh4v-vffm",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-655q-9gvg-q4cm",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-6px8-22w5-w334",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-cgpw-2gph-2r9g",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-f8qx-mjcq-wfgx",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-j378-6mmw-hqfr",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-mv2r-q4g5-j8q5",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.All\" 2.1.1 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-prrf-397v-83xh",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.All",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.AspNetCore.Http\" 2.1.1 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-hxrm-9w7p-39cc",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.AspNetCore.Http",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-2xjx-v99w-gqf3",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-3gp9-h8hw-pxpw",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-3w5p-jhp5-c29q",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-5633-f33j-c6f7",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-6px8-22w5-w334",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-g5vf-38cp-4px9",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-vgwq-hfqc-58wv",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1902",
-      "level": "Warning",
-      "message": "包 \"Microsoft.NETCore.App\" 2.1.0 具有已知的 中 严重性漏洞，https://github.com/advisories/GHSA-x5qj-9vmx-7g6g",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Microsoft.NETCore.App",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v2.1"
-      ]
-    },
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "包 \"Newtonsoft.Json\" 11.0.2 具有已知的 高 严重性漏洞，https://github.com/advisories/GHSA-5crp-9r3c-p9vr",
-      "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon_Web\\Enfon_Web.csproj",
-      "libraryId": "Newtonsoft.Json",
       "targetGraphs": [
         ".NETCoreApp,Version=v2.1"
       ]
