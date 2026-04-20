@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Enfon_Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6588c8b90b6051d4167aa24e7ad129f0b1c9f0f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("Enfon_Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Enfon_Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

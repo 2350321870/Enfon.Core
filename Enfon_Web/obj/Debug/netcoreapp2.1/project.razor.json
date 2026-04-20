@@ -13,7 +13,7 @@
   "ProjectWorkspaceState": {
     "TagHelpers": [
       {
-        "HashCode": 1399599294,
+        "HashCode": 1114753479,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.AnchorTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -212,7 +212,7 @@
         }
       },
       {
-        "HashCode": -1427158766,
+        "HashCode": -1944963244,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.CacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -332,7 +332,7 @@
         }
       },
       {
-        "HashCode": 21823170,
+        "HashCode": -606297099,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.DistributedCacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -457,7 +457,7 @@
         }
       },
       {
-        "HashCode": 907455111,
+        "HashCode": 330648212,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.EnvironmentTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -505,7 +505,7 @@
         }
       },
       {
-        "HashCode": 1969499970,
+        "HashCode": -914556053,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormActionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -924,7 +924,7 @@
         }
       },
       {
-        "HashCode": -481726709,
+        "HashCode": 875688029,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1028,7 +1028,7 @@
         }
       },
       {
-        "HashCode": 603745876,
+        "HashCode": 2109369065,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ImageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1076,7 +1076,7 @@
         }
       },
       {
-        "HashCode": 141068248,
+        "HashCode": -291665015,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.InputTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1148,7 +1148,7 @@
         }
       },
       {
-        "HashCode": 471677289,
+        "HashCode": 688115517,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LabelTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1183,7 +1183,7 @@
         }
       },
       {
-        "HashCode": -1095521085,
+        "HashCode": -317673759,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1372,7 +1372,7 @@
         }
       },
       {
-        "HashCode": 60642129,
+        "HashCode": -74938085,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.OptionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1402,7 +1402,7 @@
         }
       },
       {
-        "HashCode": 735592449,
+        "HashCode": -458001185,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.PartialTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1467,7 +1467,7 @@
         }
       },
       {
-        "HashCode": -629901063,
+        "HashCode": -309912559,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1613,7 +1613,7 @@
         }
       },
       {
-        "HashCode": 382009314,
+        "HashCode": -1157220233,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.SelectTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1674,7 +1674,7 @@
         }
       },
       {
-        "HashCode": -1161280247,
+        "HashCode": 774796909,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.TextAreaTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1718,7 +1718,7 @@
         }
       },
       {
-        "HashCode": 101437706,
+        "HashCode": 2113603457,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationMessageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1752,7 +1752,7 @@
         }
       },
       {
-        "HashCode": -238170497,
+        "HashCode": 1344921269,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationSummaryTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -1788,7 +1788,7 @@
         }
       },
       {
-        "HashCode": 1632046783,
+        "HashCode": -1521940333,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.SpaServices.Prerendering.PrerenderTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.SpaServices",
@@ -1850,7 +1850,7 @@
         }
       },
       {
-        "HashCode": 292528079,
+        "HashCode": 1065505827,
         "Kind": "MVC.ViewComponent",
         "Name": "__Generated__LeftMenuViewComponentTagHelper",
         "AssemblyName": "Enfon_Web",
@@ -1872,33 +1872,13 @@
   "RootNamespace": "Enfon_Web",
   "Documents": [
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheReplenishmentOutStock\\Index.cshtml",
-      "TargetPath": "Views\\ScheReplenishmentOutStock\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheCycleCounting\\Index.cshtml",
+      "TargetPath": "Views\\ScheCycleCounting\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Components\\LeftMenu\\Default.cshtml",
-      "TargetPath": "Views\\Shared\\Components\\LeftMenu\\Default.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseConnLoc\\Index.cshtml",
-      "TargetPath": "Views\\BaseConnLoc\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizSpotCheck\\IndexDetail.cshtml",
-      "TargetPath": "Views\\BizSpotCheck\\IndexDetail.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Account\\Login.cshtml",
-      "TargetPath": "Views\\Account\\Login.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockChart\\Index.cshtml",
-      "TargetPath": "Views\\RptStockChart\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptViewChart\\InOutStockIndex.cshtml",
+      "TargetPath": "Views\\RptViewChart\\InOutStockIndex.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -1907,33 +1887,38 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransIn\\IndexDetail.cshtml",
-      "TargetPath": "Views\\BizTransIn\\IndexDetail.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Account\\Login.cshtml",
+      "TargetPath": "Views\\Account\\Login.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysRole\\Index.cshtml",
-      "TargetPath": "Views\\SysRole\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysRole\\RoleUserList.cshtml",
+      "TargetPath": "Views\\SysRole\\RoleUserList.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\PartialFooterContent.cshtml",
-      "TargetPath": "Views\\Shared\\PartialFooterContent.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheMonitor\\Index.cshtml",
+      "TargetPath": "Views\\ScheMonitor\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Home\\RequstError.cshtml",
-      "TargetPath": "Views\\Home\\RequstError.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheTask\\Index.cshtml",
+      "TargetPath": "Views\\ScheTask\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheTask\\IndexDetail.cshtml",
-      "TargetPath": "Views\\ScheTask\\IndexDetail.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockStats\\Index.cshtml",
+      "TargetPath": "Views\\RptStockStats\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_Index.cshtml",
-      "TargetPath": "Views\\Shared\\_Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransOut\\Index.cshtml",
+      "TargetPath": "Views\\BizTransOut\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizSpotCheck\\Index.cshtml",
+      "TargetPath": "Views\\BizSpotCheck\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -1942,8 +1927,18 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransOut\\IndexDetail.cshtml",
-      "TargetPath": "Views\\BizTransOut\\IndexDetail.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysOrg\\Index.cshtml",
+      "TargetPath": "Views\\SysOrg\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\PartialFooterContent.cshtml",
+      "TargetPath": "Views\\Shared\\PartialFooterContent.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Error.cshtml",
+      "TargetPath": "Views\\Shared\\Error.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -1952,18 +1947,78 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptFaultbound\\RunIndex.cshtml",
-      "TargetPath": "Views\\RptFaultbound\\RunIndex.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseChargeLoc\\Index.cshtml",
+      "TargetPath": "Views\\BaseChargeLoc\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockChart\\Index - 副本.cshtml",
-      "TargetPath": "Views\\RptStockChart\\Index - 副本.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_Layout.cshtml",
+      "TargetPath": "Views\\Shared\\_Layout.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysUser\\Index.cshtml",
+      "TargetPath": "Views\\SysUser\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseConnLoc\\Index.cshtml",
+      "TargetPath": "Views\\BaseConnLoc\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
       "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheCycleCounting\\IndexDetail.cshtml",
       "TargetPath": "Views\\ScheCycleCounting\\IndexDetail.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockChart\\Index.cshtml",
+      "TargetPath": "Views\\RptStockChart\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysMenu\\Index.cshtml",
+      "TargetPath": "Views\\SysMenu\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\_ViewImports.cshtml",
+      "TargetPath": "Views\\_ViewImports.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizFormTray\\Index.cshtml",
+      "TargetPath": "Views\\BizFormTray\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysLog\\Index.cshtml",
+      "TargetPath": "Views\\SysLog\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_Index.cshtml",
+      "TargetPath": "Views\\Shared\\_Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseLocType\\Index.cshtml",
+      "TargetPath": "Views\\BaseLocType\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseLoc\\Index.cshtml",
+      "TargetPath": "Views\\BaseLoc\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysRole\\Index.cshtml",
+      "TargetPath": "Views\\SysRole\\Index.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheReplenishmentOutStock\\Index.cshtml",
+      "TargetPath": "Views\\ScheReplenishmentOutStock\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -1977,43 +2032,43 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockStats\\Index.cshtml",
-      "TargetPath": "Views\\RptStockStats\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Components\\PartialSysMenu\\Default.cshtml",
+      "TargetPath": "Views\\Shared\\Components\\PartialSysMenu\\Default.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Home\\WelCome.cshtml",
-      "TargetPath": "Views\\Home\\WelCome.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheRequestMng\\Index.cshtml",
+      "TargetPath": "Views\\ScheRequestMng\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-      "TargetPath": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptOnLineInvent\\Index.cshtml",
+      "TargetPath": "Views\\RptOnLineInvent\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseLoc\\Index.cshtml",
-      "TargetPath": "Views\\BaseLoc\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransOut\\IndexDetail.cshtml",
+      "TargetPath": "Views\\BizTransOut\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseLocType\\Index.cshtml",
-      "TargetPath": "Views\\BaseLocType\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\_ViewStart.cshtml",
+      "TargetPath": "Views\\_ViewStart.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptViewChart\\UtilizationIndex.cshtml",
-      "TargetPath": "Views\\RptViewChart\\UtilizationIndex.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Home\\RequstError.cshtml",
+      "TargetPath": "Views\\Home\\RequstError.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheMonitor\\Index.cshtml",
-      "TargetPath": "Views\\ScheMonitor\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizSpotCheck\\IndexDetail.cshtml",
+      "TargetPath": "Views\\BizSpotCheck\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysOrg\\Index.cshtml",
-      "TargetPath": "Views\\SysOrg\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysParam\\IndexDetail.cshtml",
+      "TargetPath": "Views\\SysParam\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -2022,18 +2077,23 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheCycleCounting\\Index.cshtml",
-      "TargetPath": "Views\\ScheCycleCounting\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockIn\\Index.cshtml",
+      "TargetPath": "Views\\RptStockIn\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptOnLineInvent\\AboormalIndex.cshtml",
-      "TargetPath": "Views\\RptOnLineInvent\\AboormalIndex.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizContainerRelation\\Index.cshtml",
+      "TargetPath": "Views\\BizContainerRelation\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysRole\\RoleUserList.cshtml",
-      "TargetPath": "Views\\SysRole\\RoleUserList.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockChart\\Index - 副本.cshtml",
+      "TargetPath": "Views\\RptStockChart\\Index - 副本.cshtml",
+      "FileKind": "mvc"
+    },
+    {
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransIn\\IndexDetail.cshtml",
+      "TargetPath": "Views\\BizTransIn\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -2047,33 +2107,8 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptOnLineInvent\\Index.cshtml",
-      "TargetPath": "Views\\RptOnLineInvent\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\_ViewImports.cshtml",
-      "TargetPath": "Views\\_ViewImports.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizTransOut\\Index.cshtml",
-      "TargetPath": "Views\\BizTransOut\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheTask\\Index.cshtml",
-      "TargetPath": "Views\\ScheTask\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizContainerRelation\\Index.cshtml",
-      "TargetPath": "Views\\BizContainerRelation\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysParam\\Index.cshtml",
-      "TargetPath": "Views\\SysParam\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Home\\WelCome.cshtml",
+      "TargetPath": "Views\\Home\\WelCome.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -2082,28 +2117,18 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\_ViewStart.cshtml",
-      "TargetPath": "Views\\_ViewStart.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizCtnr\\IndexDetail.cshtml",
+      "TargetPath": "Views\\BizCtnr\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Error.cshtml",
-      "TargetPath": "Views\\Shared\\Error.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheTask\\IndexDetail.cshtml",
+      "TargetPath": "Views\\ScheTask\\IndexDetail.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Abnormal\\Index.cshtml",
-      "TargetPath": "Views\\Abnormal\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptViewChart\\InOutStockIndex.cshtml",
-      "TargetPath": "Views\\RptViewChart\\InOutStockIndex.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BaseChargeLoc\\Index.cshtml",
-      "TargetPath": "Views\\BaseChargeLoc\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+      "TargetPath": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
       "FileKind": "mvc"
     },
     {
@@ -2112,58 +2137,33 @@
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\ScheRequestMng\\Index.cshtml",
-      "TargetPath": "Views\\ScheRequestMng\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptOnLineInvent\\AboormalIndex.cshtml",
+      "TargetPath": "Views\\RptOnLineInvent\\AboormalIndex.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysLog\\Index.cshtml",
-      "TargetPath": "Views\\SysLog\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Components\\LeftMenu\\Default.cshtml",
+      "TargetPath": "Views\\Shared\\Components\\LeftMenu\\Default.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysUser\\Index.cshtml",
-      "TargetPath": "Views\\SysUser\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptFaultbound\\RunIndex.cshtml",
+      "TargetPath": "Views\\RptFaultbound\\RunIndex.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\Components\\PartialSysMenu\\Default.cshtml",
-      "TargetPath": "Views\\Shared\\Components\\PartialSysMenu\\Default.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptViewChart\\UtilizationIndex.cshtml",
+      "TargetPath": "Views\\RptViewChart\\UtilizationIndex.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\RptStockIn\\Index.cshtml",
-      "TargetPath": "Views\\RptStockIn\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Abnormal\\Index.cshtml",
+      "TargetPath": "Views\\Abnormal\\Index.cshtml",
       "FileKind": "mvc"
     },
     {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\Shared\\_Layout.cshtml",
-      "TargetPath": "Views\\Shared\\_Layout.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizSpotCheck\\Index.cshtml",
-      "TargetPath": "Views\\BizSpotCheck\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysMenu\\Index.cshtml",
-      "TargetPath": "Views\\SysMenu\\Index.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizCtnr\\IndexDetail.cshtml",
-      "TargetPath": "Views\\BizCtnr\\IndexDetail.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysParam\\IndexDetail.cshtml",
-      "TargetPath": "Views\\SysParam\\IndexDetail.cshtml",
-      "FileKind": "mvc"
-    },
-    {
-      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\BizFormTray\\Index.cshtml",
-      "TargetPath": "Views\\BizFormTray\\Index.cshtml",
+      "FilePath": "d:\\works\\test\\Enfon.Core\\Enfon_Web\\Views\\SysParam\\Index.cshtml",
+      "TargetPath": "Views\\SysParam\\Index.cshtml",
       "FileKind": "mvc"
     }
   ],

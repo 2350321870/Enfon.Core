@@ -233,22 +233,51 @@ namespace Enfon_Web.Controllers
                     return Json(new { isSuccess = false, message = "源货位不存在" });
                 }
 
-                var emptyLocs = (from loc in _dbContext.EFWMS_LOCATION
-                                 where loc.RAIL_NO == sourceLoc.RAIL_NO
-                                       && loc.LIE_ID != sourceLoc.LIE_ID
-                                       && loc.LOAD_STATUS == "Free"
-                                       && loc.USE_STATUS == "Normal"
-                                       && loc.LAYER_ID == layerId
-                                 select new EmptyLocationViewModel
-                                 {
-                                     LocationId = loc.LOCATION_ID,
-                                     LocationNo = loc.LOCATION_NO,
-                                     LocationName = loc.LOCATION_NAME,
-                                     RAIL_NO = loc.RAIL_NO,
-                                     LIE_ID = loc.LIE_ID,
-                                     ROW_ID = loc.ROW_ID,
-                                     LAYER_ID = loc.LAYER_ID
-                                 }).ToList();
+                int actualLayerId = sourceLoc.LAYER_ID ?? layerId;
+
+                var query = from loc in _dbContext.EFWMS_LOCATION
+                            where loc.LAYER_ID == actualLayerId
+                                  && loc.LIE_ID != null
+                                  && loc.LIE_ID != 65
+                                  && loc.LIE_ID != 66
+                                  && loc.ROW_ID != 0
+                                  && loc.LOAD_STATUS == "Free"
+                                  && loc.USE_STATUS == "Normal"
+                            select loc;
+
+                if (!string.IsNullOrEmpty(sourceLoc.RAIL_NO))
+                {
+                    query = query.Where(loc => loc.RAIL_NO == sourceLoc.RAIL_NO);
+                }
+
+                if (sourceLoc.LIE_ID.HasValue)
+                {
+                    int sourceLieId = sourceLoc.LIE_ID.Value;
+
+                    if (sourceLieId == 1 || sourceLieId == 4)
+                    {
+                        query = query.Where(loc => loc.LIE_ID == 2 || loc.LIE_ID == 3);
+                    }
+                    else if (sourceLieId == 2 || sourceLieId == 3)
+                    {
+                        query = query.Where(loc => loc.LIE_ID == 1 || loc.LIE_ID == 4);
+                    }
+                    else
+                    {
+                        query = query.Where(loc => loc.LIE_ID != sourceLieId);
+                    }
+                }
+
+                var emptyLocs = query.Select(loc => new EmptyLocationViewModel
+                {
+                    LocationId = loc.LOCATION_ID,
+                    LocationNo = loc.LOCATION_NO,
+                    LocationName = loc.LOCATION_NAME,
+                    RAIL_NO = loc.RAIL_NO,
+                    LIE_ID = loc.LIE_ID,
+                    ROW_ID = loc.ROW_ID,
+                    LAYER_ID = loc.LAYER_ID
+                }).ToList();
 
                 return Json(new { isSuccess = true, data = emptyLocs });
             }
