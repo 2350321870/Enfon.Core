@@ -237,36 +237,20 @@ namespace Enfon_Web.Controllers
 
                 var query = from loc in _dbContext.EFWMS_LOCATION
                             where loc.LAYER_ID == actualLayerId
-                                  && loc.LIE_ID != null
-                                  && loc.LIE_ID != 65
-                                  && loc.LIE_ID != 66
-                                  && loc.ROW_ID != 0
-                                  && loc.LOAD_STATUS == "Free"
-                                  && loc.USE_STATUS == "Normal"
+                                  && loc.QTY_USED==0
+                                  && loc.QTY_INUSED==0
                             select loc;
 
                 if (!string.IsNullOrEmpty(sourceLoc.RAIL_NO))
                 {
-                    query = query.Where(loc => loc.RAIL_NO == sourceLoc.RAIL_NO);
+                    query = query.Where(loc => loc.RAIL_NO == sourceLoc.RAIL_NO&& sourceLocId!= loc.LOCATION_ID);
                 }
 
-                if (sourceLoc.LIE_ID.HasValue)
-                {
-                    int sourceLieId = sourceLoc.LIE_ID.Value;
-
-                    if (sourceLieId == 1 || sourceLieId == 4)
-                    {
-                        query = query.Where(loc => loc.LIE_ID == 2 || loc.LIE_ID == 3);
-                    }
-                    else if (sourceLieId == 2 || sourceLieId == 3)
-                    {
-                        query = query.Where(loc => loc.LIE_ID == 1 || loc.LIE_ID == 4);
-                    }
-                    else
-                    {
-                        query = query.Where(loc => loc.LIE_ID != sourceLieId);
-                    }
-                }
+                //if (sourceLoc.LIE_ID.HasValue)
+                //{
+                //    int sourceLieId = sourceLoc.LIE_ID.Value;
+                //    query = query.Where(loc => loc.LIE_ID != sourceLieId);
+                //}
 
                 var emptyLocs = query.Select(loc => new EmptyLocationViewModel
                 {
@@ -312,10 +296,10 @@ namespace Enfon_Web.Controllers
                     return Json(new { isSuccess = false, message = "只能在相同RAIL_NO的货道之间进行倒库" });
                 }
 
-                if (sourceLoc.LIE_ID == targetLoc.LIE_ID)
-                {
-                    return Json(new { isSuccess = false, message = "源货道和目标货道不能相同" });
-                }
+                //if (sourceLoc.LIE_ID == targetLoc.LIE_ID)
+                //{
+                //    return Json(new { isSuccess = false, message = "源货道和目标货道不能相同" });
+                //}
 
                 var ctnrList = _dbContext.EFWMS_CONTAINER
                     .Where(m => m.LOCATION_ID == sourceLocId && m.SORT >= 0)
