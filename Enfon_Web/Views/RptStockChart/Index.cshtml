@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = null;
 }
 <!DOCTYPE html>
@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <title>小剧场选座</title>
+    <title>货位图表</title>
     <environment include="Development">
         <link href="~/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
         <link rel="stylesheet" href="~/css/whview/app.css" />
@@ -27,6 +27,88 @@
             height:90%;
             float:right !important;
             margin-left:.2rem;
+            cursor:pointer;
+        }
+        li:hover {
+            opacity: 0.8;
+        }
+        .info-panel {
+            position: fixed;
+            right: 10px;
+            top: 50px;
+            width: 380px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        .info-panel-header {
+            padding: 10px 15px;
+            background: #4F81BD;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+        }
+        .info-panel-body {
+            padding: 15px;
+        }
+        .info-table {
+            width: 100%;
+            font-size: 12px;
+        }
+        .info-table th {
+            text-align: right;
+            padding: 5px;
+            width: 80px;
+            font-weight: normal;
+            color: #666;
+        }
+        .info-table td {
+            padding: 5px;
+            color: #333;
+        }
+        .btn-group {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .empty-loc-table {
+            width: 100%;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .empty-loc-table th {
+            background: #f5f5f5;
+            padding: 8px 5px;
+            text-align: center;
+        }
+        .empty-loc-table td {
+            padding: 8px 5px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .empty-loc-table tr:hover {
+            background: #f9f9f9;
+        }
+        .empty-loc-table tr.selected {
+            background: #e8f4fc;
+        }
+        .empty-loc-table input[type="radio"] {
+            cursor: pointer;
+        }
+        .highlight {
+            background: #FFD700 !important;
+            border: 2px solid #FFA500 !important;
+        }
+        .target-highlight {
+            background: #90EE90 !important;
+            border: 2px solid #228B22 !important;
+        }
+        .empty-loc-table tbody tr {
+            cursor: pointer;
         }
     </style>
 </head>
@@ -44,37 +126,16 @@
                 </div>
                 <div class="t_3">
                     <span class="sp3"></span>
-                    <p>选中货位</p>
+                    <p>源货位</p>
                 </div>
                 <div class="t_4">
                     <span class="sp4"></span>
-                    <p>不可用货位</p>
+                    <p>目标货位</p>
                 </div>
             </div>
             <div class="content">
 
             </div>
-
-            @*<div class="dcontent">
-                <span class="dspan">
-                    <strong>数据展示区域</strong>
-                </span>
-                <div class="data_content">
-                    <span class="dspan" style="margin-left:0px;">
-                        <strong>库区整体数据展示</strong>
-                    </span>
-                    <div style="border:1px solid #000000;height:300px;width:100%;margin:auto;">
-
-                    </div>
-
-                    <span class="dspan" style="margin-left:0px;">
-                        <strong>当前货道详细信息</strong>
-                    </span>
-                    <div style="border:1px solid #000000;height:500px;width:100%;margin:auto;">
-
-                    </div>
-                </div>
-             </div>*@
 
             <div class="footer">
                 <div id="1" class="laydiv">一层</div>
@@ -84,6 +145,64 @@
             </div>
             </div>
         </div>
+
+    <div class="info-panel" id="infoPanel" style="display:none;">
+        <div class="info-panel-header">
+            货位托盘信息
+        </div>
+        <div class="info-panel-body">
+            <div id="ctnrInfoContent">
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnMove" style="display:none;">
+                    <span class="glyphicon glyphicon-transfer"></span> 倒库
+                </button>
+                <button type="button" class="btn btn-default btn-sm" id="btnClose" style="margin-left:10px;">
+                    <span class="glyphicon glyphicon-remove"></span> 关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="moveModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title">倒库操作</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">源货位：</label>
+                            <div class="col-sm-9">
+                                <p class="form-control-static" id="modalSourceLoc"></p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">托盘号：</label>
+                            <div class="col-sm-9">
+                                <p class="form-control-static" id="modalContainerNo"></p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">选择目标空货位：</label>
+                            <div class="col-sm-9">
+                                <div id="emptyLocList" style="max-height:300px;overflow-y:auto;">
+                                    <p class="text-muted">正在加载空货位列表...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmMove">确认倒库</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <environment include="Development">
         <script src="~/lib/jquery/dist/jquery.js"></script>
         <script src="~/bootstrap/dist/js/bootstrap.min.js"></script>
@@ -94,7 +213,12 @@
     </environment>
     <script type="text/javascript">
         var currentLay = 1;
-        //判断页面加载完成
+        var selectedLocNo = null;
+        var selectedLocId = null;
+        var selectedCtnrInfo = null;
+        var selectedEmptyLocId = null;
+        var selectedEmptyLocNo = null;
+
         window.onload = function () {
             initview(currentLay, function() {
                 initstatus(currentLay);
@@ -112,19 +236,16 @@
                     initstatus(currentLay);
                 });
             });
-            $("li").click(function () {
-            })
         };
 
-        //初始化视图
         var initview = function (currentLay, callback)
         {
             $(".content").empty();
-            var LocLiCode = 0;       //li编码
-            var LocLiid = "";        //liid
-            var TheoryColumCount = 0;  //理论长度
-            var RelTheoryColumCount = 0;   //实际长度
-            var RelArea = 0;     //实际区域
+            var LocLiCode = 0;
+            var LocLiid = "";
+            var TheoryColumCount = 0;
+            var RelTheoryColumCount = 0;
+            var RelArea = 0;
             var LocLi = "";
             $.ajax({
                 url: "/RptStockChart/GetLocBaseData",
@@ -166,22 +287,23 @@
                         if (i == 0) {
                             LocLi = "<div class='Area" + val.areaCode + "' style='text-align:center;float:left;margin-left:5px;width:" + (val.rowCount + val.relCount)/16*95+"%;'>"
                             LocLi += "<div class='locdiv'>";
+                            var currentRowCode = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;'>";
-                                if (val.rowCode < 10) {
-                                    val.rowCode = "0" + val.rowCode;
-                                }
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
                                     LocLiCode = j;
-                                    LocLiid = ""+RelArea + ""+val.rowCode + "0"+LocLiCode;
-                                    LocLi += "<li id='" + LocLiid + "' style='width:" + 1 / TheoryColumCount * 94 + "%;' onclick=''></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid + "' style='width:" + 1 / TheoryColumCount * 94 + "%;' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             } 
                             if (result[i].RelCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                var relAreaForRight = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
-                                    LocLi += "<li style='width: " + 1 / RelTheoryColumCount * 94+"%;' onclick=''></li>";
+                                    LocLiCode = j;
+                                    LocLiid = "" + relAreaForRight + "" + currentRowCode + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid + "' style='width: " + 1 / RelTheoryColumCount * 94+"%;' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -189,29 +311,28 @@
                         }
                         else if (result[i].areaCode == result[i - 1].areaCode) {
                             LocLi += "<div class='locdiv'>";
-                            if (val.rowCode < 10) {
-                                val.rowCode = "0" + val.rowCode;
-                            }
+                            var currentRowCode2 = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
-                                    if (val.areaCode == "1") {
+                                    if (val.areaCode == 1) {
                                         LocLiCode = j;
                                     }
                                     else {
                                         LocLiCode = result[i].rowCount - j + 1;
                                     }
-                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
-                                    LocLi += "<li id='" + LocLiid +"'  style='width:" + 1 / TheoryColumCount * 94 + "%' onclick=''></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode2 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid +"'  style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
                             if (result[i].relCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + RelTheoryColumCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
+                                var relAreaForRight2 = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
                                     LocLiCode = j;
-                                    LocLiid = "3" + val.rowCode + "0" + LocLiCode;
-                                    LocLi += "<li id='" + LocLiid+"' style = 'width:" + 1 / RelTheoryColumCount * 94 +"%; onclick = ''></li>";
+                                    LocLiid = "" + relAreaForRight2 + "" + currentRowCode2 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid+"' data-locno='" + LocLiid + "' style = 'width:" + 1 / RelTheoryColumCount * 94 +"%;'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -229,37 +350,29 @@
                                 LocLi += "<div class='locdiv'></div>";
                             }
                             LocLi += "<div class='locdiv'>";
-                            if (val.rowCode < 10) {
-                                val.rowCode = "0" + val.rowCode;
-                            }
+                            var currentRowCode3 = val.rowCode < 10 ? "0" + val.rowCode : val.rowCode;
                             if (result[i].rowCount) {
                                 LocLi += "<ul class='leftul' style='width:" + result[i].rowCount / (result[i].rowCount + RelTheoryColumCount)*98 + "%;margin-left:0px;overflow:hidden;' > ";
                                
                                 for (var j = 1; j < result[i].rowCount + 1; j++) {
-                                    if (val.areaCode == "1") {
+                                    if (val.areaCode == 1) {
                                         LocLiCode = j;
                                     }
                                     else {
                                         LocLiCode = result[i].rowCount - j + 1;
                                     }
-                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
-                                    LocLi += "<li  id='" + LocLiid +"' style='width:" + 1 / TheoryColumCount * 94 + "%' onclick=''></li>";
+                                    LocLiid = "" + RelArea + "" + currentRowCode3 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li  id='" + LocLiid +"' style='width:" + 1 / TheoryColumCount * 94 + "%' data-locno='" + LocLiid + "'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
                             if (result[i].relCount > 0) {
                                 LocLi += "<ul class='rightul' style='width:" + result[i].relCount / (result[i].rowCount + RelTheoryColumCount) * 98 + "%;margin-left:0px;overflow:hidden;' > ";
-                              
+                                var relAreaForRight3 = val.areaCode == 2 ? 3 : 4;
                                 for (var j = 1; j < result[i].relCount + 1; j++) {
                                     LocLiCode = j;
-                                    if (val.areaCode == 2) {
-                                        RelArea = 3;
-                                    }
-                                    else {
-                                        RelArea = 4;
-                                    }
-                                    LocLiid = ""+RelArea + ""+val.rowCode + "0" + LocLiCode;
-                                    LocLi += "<li id='" + LocLiid +"' style='width:" + 1 / RelTheoryColumCount * 94 + "%; onclick = ''></li>";
+                                    LocLiid = "" + relAreaForRight3 + "" + currentRowCode3 + (LocLiCode > 9 ? LocLiCode : "0" + LocLiCode);
+                                    LocLi += "<li id='" + LocLiid +"' data-locno='" + LocLiid + "' style='width:" + 1 / RelTheoryColumCount * 94 + "%;'></li>";
                                 }
                                 LocLi += "</ul>";
                             }
@@ -269,6 +382,7 @@
                     if (callback) {
                         callback();
                     }
+                    bindClickEvent();
                 }
             });
 
@@ -282,6 +396,7 @@
                 data: { Id: layid },
                 success: function (result) {
                     $("li").css("background", "#f5f5f5");
+                    $("li").removeClass("highlight target-highlight");
                     $.each(result, function (i, val) {  
                         var element = document.getElementById(val.staId);
                         if (element) {
@@ -292,6 +407,231 @@
             })
         }
 
+        var bindClickEvent = function() {
+            $(".content").off("click", "li");
+            $(".content").on("click", "li", function() {
+                var locNo = $(this).attr("data-locno");
+                if (locNo && locNo !== "undefined") {
+                    getCtnrInfoByLocNo(locNo);
+                }
+            });
+        }
+
+        var getCtnrInfoByLocNo = function(locNo) {
+            $.ajax({
+                url: "/RptStockChart/GetCtnrInfoByLocNo",
+                type: "post",
+                dataType: "json",
+                data: { locationNo: locNo },
+                success: function (result) {
+                    if (result.isSuccess) {
+                        selectedLocNo = locNo;
+                        selectedLocId = result.locationId;
+                        selectedCtnrInfo = result.data;
+                        
+                        $("li").removeClass("highlight target-highlight");
+                        $("#" + locNo).addClass("highlight");
+                        
+                        displayCtnrInfo(result.data);
+                    } else {
+                        alert("获取货位信息失败：" + result.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert("请求失败：" + error);
+                }
+            });
+        }
+
+        var displayCtnrInfo = function(data) {
+            var html = "";
+            
+            if (data.length == 0 || !data[0].containerNo) {
+                html = "<div class='alert alert-info'>";
+                html += "<p><strong>货位号：</strong>" + (data[0] ? data[0].locationNo : selectedLocNo) + "</p>";
+                html += "<p><strong>状态：</strong>空货位</p>";
+                html += "</div>";
+                $("#btnMove").hide();
+            } else {
+                html = "<div class='panel panel-default'>";
+                html += "<div class='panel-heading'>托盘信息列表</div>";
+                html += "<div class='panel-body'>";
+                
+                $.each(data, function(i, item) {
+                    if (item.containerNo) {
+                        html += "<table class='info-table'>";
+                        html += "<tr><th>托盘号：</th><td>" + (item.containerNo || "") + "</td></tr>";
+                        html += "<tr><th>物料：</th><td>" + (item.materialName || "") + "(" + (item.materialCode || "") + ")</td></tr>";
+                        html += "<tr><th>批次：</th><td>" + (item.batchNo || "") + "</td></tr>";
+                        html += "<tr><th>数量：</th><td>" + (item.qtyStock || 0) + "</td></tr>";
+                        html += "<tr><th>货位号：</th><td>" + (item.locationNo || "") + "</td></tr>";
+                        html += "<tr><th>入库时间：</th><td>" + (item.dateIn ? formatDate(item.dateIn) : "") + "</td></tr>";
+                        html += "</table>";
+                        if (i < data.length - 1) {
+                            html += "<hr style='margin:10px 0;'/>";
+                        }
+                    }
+                });
+                
+                html += "</div></div>";
+                $("#btnMove").show();
+            }
+            
+            $("#ctnrInfoContent").html(html);
+            $("#infoPanel").show();
+        }
+
+        var formatDate = function(dateStr) {
+            if (!dateStr) return "";
+            var date = new Date(dateStr);
+            var year = date.getFullYear();
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var hour = date.getHours().toString().padStart(2, '0');
+            var minute = date.getMinutes().toString().padStart(2, '0');
+            var second = date.getSeconds().toString().padStart(2, '0');
+            return year + "-" + month + "-" + day + " " + hour + ":" + minute + ":" + second;
+        }
+
+        $("#btnClose").on("click", function() {
+            $("#infoPanel").hide();
+            $("li").removeClass("highlight target-highlight");
+            selectedLocNo = null;
+            selectedLocId = null;
+            selectedCtnrInfo = null;
+        });
+
+        $("#btnMove").on("click", function() {
+            if (!selectedLocId || !selectedCtnrInfo || selectedCtnrInfo.length == 0) {
+                alert("请先选择有托盘的货位");
+                return;
+            }
+            
+            $("#modalSourceLoc").text(selectedLocNo);
+            var ctnrNos = $.map(selectedCtnrInfo, function(item) {
+                return item.containerNo;
+            }).filter(function(n) { return n; }).join(", ");
+            $("#modalContainerNo").text(ctnrNos);
+            
+            $("#emptyLocList").html("<p class='text-muted'><i class='glyphicon glyphicon-refresh glyphicon-spin'></i> 正在加载空货位列表...</p>");
+            $("#moveModal").modal("show");
+            
+            loadEmptyLocations();
+        });
+
+        var loadEmptyLocations = function() {
+            $.ajax({
+                url: "/RptStockChart/GetEmptyLocations",
+                type: "post",
+                dataType: "json",
+                data: { sourceLocId: selectedLocId, layerId: parseInt(currentLay) },
+                success: function(result) {
+                    if (result.isSuccess) {
+                        displayEmptyLocations(result.data);
+                    } else {
+                        $("#emptyLocList").html("<p class='text-danger'>加载失败：" + result.message + "</p>");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    $("#emptyLocList").html("<p class='text-danger'>请求失败：" + error + "</p>");
+                }
+            });
+        }
+
+        var displayEmptyLocations = function(data) {
+            selectedEmptyLocId = null;
+            selectedEmptyLocNo = null;
+            $("li").removeClass("target-highlight");
+            
+            var html = "";
+            if (data.length == 0) {
+                html = "<p class='text-warning'>没有找到可用的空货位（需要相同RAIL_NO、不同货道的空货位）</p>";
+            } else {
+                html = "<table class='table table-bordered empty-loc-table'>";
+                html += "<thead><tr><th width='40'>选择</th><th>货位号</th><th>货道</th><th>排</th><th>层</th></tr></thead>";
+                html += "<tbody>";
+                
+                $.each(data, function(i, item) {
+                    html += "<tr data-locid='" + item.locationId + "' data-locno='" + item.locationNo + "'>";
+                    html += "<td><input type='radio' name='targetLoc' value='" + item.locationId + "' data-locno='" + item.locationNo + "'></td>";
+                    html += "<td>" + (item.locationNo || "") + "</td>";
+                    html += "<td>" + (item.lIE_ID || "") + "</td>";
+                    html += "<td>" + (item.rOW_ID || "") + "</td>";
+                    html += "<td>" + (item.lAYER_ID || "") + "</td>";
+                    html += "</tr>";
+                });
+                
+                html += "</tbody></table>";
+            }
+            
+            $("#emptyLocList").html(html);
+            
+            $("#emptyLocList input[type='radio']").on("change", function() {
+                selectedEmptyLocId = $(this).val();
+                selectedEmptyLocNo = $(this).data("locno");
+                $("#emptyLocList tr").removeClass("selected");
+                $(this).closest("tr").addClass("selected");
+                
+                $("li").removeClass("target-highlight");
+                $("#" + selectedEmptyLocNo).addClass("target-highlight");
+            });
+            
+            $("#emptyLocList tbody tr").on("click", function(e) {
+                if (e.target.type !== 'radio') {
+                    $(this).find("input[type='radio']").prop("checked", true).trigger("change");
+                }
+            });
+        }
+
+        $("#btnConfirmMove").on("click", function() {
+            if (!selectedEmptyLocId) {
+                alert("请选择目标空货位");
+                return;
+            }
+            
+            if (!confirm("确认将货位 [" + selectedLocNo + "] 上的托盘移库到货位 [" + selectedEmptyLocNo + "] 吗？")) {
+                return;
+            }
+            
+            var $btn = $(this);
+            $btn.prop("disabled", true).html("<i class='glyphicon glyphicon-refresh glyphicon-spin'></i> 处理中...");
+            
+            $.ajax({
+                url: "/RptStockChart/CreateLoadMoveTask",
+                type: "post",
+                dataType: "json",
+                data: { sourceLocId: selectedLocId, targetLocId: selectedEmptyLocId },
+                success: function(result) {
+                    if (result.isSuccess) {
+                        alert("倒库任务创建成功！");
+                        $("#moveModal").modal("hide");
+                        $("#infoPanel").hide();
+                        $("li").removeClass("highlight target-highlight");
+                        selectedLocNo = null;
+                        selectedLocId = null;
+                        selectedCtnrInfo = null;
+                        selectedEmptyLocId = null;
+                        selectedEmptyLocNo = null;
+                        
+                        initstatus(currentLay);
+                    } else {
+                        alert("创建失败：" + result.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert("请求失败：" + error);
+                },
+                complete: function() {
+                    $btn.prop("disabled", false).html("确认倒库");
+                }
+            });
+        });
+
+        $("#moveModal").on("hidden.bs.modal", function() {
+            $("li").removeClass("target-highlight");
+            selectedEmptyLocId = null;
+            selectedEmptyLocNo = null;
+        });
 
     </script>
 </body>

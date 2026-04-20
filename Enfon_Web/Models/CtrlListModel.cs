@@ -1,4 +1,4 @@
-﻿// ***********************************************************************
+// ***********************************************************************
 // Assembly         : Enfon_Web
 // Author           : 顾勤超
 // Created          : 05-27-2019
@@ -34,7 +34,7 @@ namespace Enfon_Web.Models
         /// 穿梭板
         /// </summary>
         /// <value>The shuttle control.</value>
-        public IList<EFWCS_CONTROLLER> ShuttleCtrl { get; set; } =  new List<EFWCS_CONTROLLER>();
+        public IList<ShuttleCtrlViewModel> ShuttleCtrl { get; set; } =  new List<ShuttleCtrlViewModel>();
 
         /// <summary>
         /// 穿梭车

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {}
+    "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {}
   },
   "projects": {
-    "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
+    "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "projectUniqueName": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
         "projectName": "Enfon.Common",
-        "projectPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
+        "projectPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\Enfon.Common.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\works\\yf\\svn\\huzhou\\HuaWei\\Enfon.Core\\Enfon.Common\\obj\\",
+        "outputPath": "D:\\works\\test\\Enfon.Core\\Enfon.Common\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "D:\\sys\\win11Data25\\sdk\\NuGetPackages",
@@ -39,11 +39,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {

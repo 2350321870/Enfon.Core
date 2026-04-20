@@ -8,3 +8,13 @@ D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\En
 D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.csproj.CoreCompileInputs.cache
 D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.dll
 D:\works\yf\svn\huzhou\HuaWei\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.pdb
+D:\works\test\Enfon.Core\Enfon.Common\bin\Debug\netcoreapp2.0\Enfon.Common.deps.json
+D:\works\test\Enfon.Core\Enfon.Common\bin\Debug\netcoreapp2.0\Enfon.Common.dll
+D:\works\test\Enfon.Core\Enfon.Common\bin\Debug\netcoreapp2.0\Enfon.Common.pdb
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.csproj.AssemblyReference.cache
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.GeneratedMSBuildEditorConfig.editorconfig
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.AssemblyInfoInputs.cache
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.AssemblyInfo.cs
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.csproj.CoreCompileInputs.cache
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.dll
+D:\works\test\Enfon.Core\Enfon.Common\obj\Debug\netcoreapp2.0\Enfon.Common.pdb
